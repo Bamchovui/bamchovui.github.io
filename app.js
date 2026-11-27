@@ -363,7 +363,7 @@ document.addEventListener("visibilitychange", checkNewEpisode);
 if (!preview) setInterval(checkNewEpisode, 60_000);
 openEpisode(preview ? 0 : firstUnread(release));
 if (supportsAccounts) {
-  import("./web-account.js?v=accounts1").then(({ startAccount }) => {
+  import("./web-account.js?v=accounts2").then(({ startAccount }) => {
     account = startAccount({
       button: get("account-action"),
       status: get("account-status"),

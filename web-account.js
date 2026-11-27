@@ -1,4 +1,4 @@
-import { firebaseConfig } from "./firebase-config.js?v=accounts1";
+import { firebaseConfig } from "./firebase-config.js?v=accounts2";
 
 const sdk = "https://www.gstatic.com/firebasejs/13.4.0/";
 
