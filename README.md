@@ -23,6 +23,8 @@ Workflow `Publish Bấm Cho Vui` kiểm tra dữ liệu truyện và đóng gói
 
 Mỗi lượt triển khai xuất thêm `android-feed.json` cho bộ đọc Android. Giữ nguyên mã `slug` của tập đã phát hành và thêm tập mới vào cuối để giữ nguyên lịch và tiến độ trên thiết bị. Bản Android hiện dùng được các nền, nhân vật và đạo cụ đã đóng gói trong APK.
 
+Cùng lượt triển khai, `unity-preview/latest.json` trỏ tới gói lời thoại và khung tranh tĩnh đã render cho tab Game của Unity. Trình xem trong Editor dùng gói đó để nhận cả thay đổi hình vẽ khi Play.
+
 ## Hình ảnh
 
 Hình nền và hai dáng Cục Lười trong `assets/` giữ nét sổ tay của bản thử đầu. `season.js` chứa kịch bản và bố cục 43 truyện mới. `season-art.js` vẽ các đạo cụ dùng trong các khung mới. Mỗi khung có bố cục và lời thoại riêng, giữ nguyên trên màn hình đến khi người đọc cuộn tiếp.

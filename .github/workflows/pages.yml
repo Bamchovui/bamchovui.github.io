@@ -32,6 +32,15 @@ jobs:
           cp index.html style.css app.webmanifest app.js scenes.js season.js season-art.js release.js export.js sw.js dist/
           cp -R assets dist/
           node build-android-feed.mjs dist/android-feed.json
+      - name: Render Unity Game preview
+        run: |
+          preview="$(mktemp -d)"
+          node generate-unity-preview.mjs "$preview" "$GITHUB_SHA"
+          mkdir -p dist/unity-preview
+          pack="$PWD/dist/unity-preview/$GITHUB_SHA.zip"
+          (cd "$preview" && zip -q "$pack" catalogue.json *.jpg)
+          checksum="$(sha256sum "$pack" | cut -d ' ' -f 1)"
+          printf '{"revision":"%s","sha256":"%s"}\n' "$GITHUB_SHA" "$checksum" > dist/unity-preview/latest.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
