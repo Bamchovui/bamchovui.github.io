@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf7eb">
+    <meta name="description" content="Mỗi ngày một mẩu truyện tranh ngắn với Cục Lười và Mừng.">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="manifest" href="app.webmanifest">
+    <link rel="stylesheet" href="style.css?v=50tap11">
+    <title>Bấm Cho Vui</title>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-smile" viewBox="0 0 32 32">
+        <path d="M24.3 8.9C22.3 4 14.1 4.8 8.6 9.6 2.8 14.8 2.3 22 7 25.3c4.9 3.5 14.8.3 19.2-5.8 2.8-3.9 1.2-8.5-1.9-10.6Z"/>
+        <path d="M9 14.5c.8-1 1.8-1.2 2.8-.9m6.8-2.5c1-.8 2-.9 2.9-.1M11 18.5c3.8-.6 6.8-1.9 9.6-3.6.1 4.8-1.4 7.5-4.4 7.9-2.2.2-4-1.6-5.2-4.3ZM4 8.6 2 7m6.2-.1L7 3.5M3.3 12l-2.2-.1"/>
+      </symbol>
+      <symbol id="icon-film" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2.7"/>
+        <path d="M6 4v16M18 4v16M2 9h4m-4 6h4m12-6h4m-4 6h4m-12-6 5 3-5 3Z"/>
+      </symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24">
+        <path d="m13 4 8 7-8 6v-4C8 13 5.5 15 3 19c0-7 3.4-11 10-11V4Z"/>
+      </symbol>
+      <symbol id="icon-list" viewBox="0 0 24 24">
+        <path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="m8 5 12 7-12 7Z" fill="currentColor" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="10" rx="2"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/>
+      </symbol>
+      <symbol id="icon-back" viewBox="0 0 24 24">
+        <path d="m10 5-7 7 7 7m-7-7h18"/>
+      </symbol>
+    </svg>
+    <main class="notebook">
+      <section id="player" aria-labelledby="title">
+        <header class="masthead">
+          <span class="brand"><svg class="icon smile" aria-hidden="true"><use href="#icon-smile"/></svg>Bấm Cho Vui</span>
+          <button id="top-episodes" class="button small" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-film"/></svg>Các tập</button>
+        </header>
+        <div class="intro">
+          <p class="edition" id="edition">TẬP 01 / 50</p>
+          <h1 id="title" tabindex="-1">Báo thức xa giường</h1>
+        </div>
+        <ol id="comic" class="comic" aria-label="Ba khung truyện" aria-busy="true"></ol>
+        <div class="continue-reading">
+          <button id="next-episode" class="button" type="button" hidden><span id="next-label"></span><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></button>
+          <p id="next-note" hidden>Tập tiếp theo mở vào ngày mai.</p>
+        </div>
+        <div class="actions">
+          <button id="share" class="button" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#icon-share"/></svg><span id="share-label">Chia sẻ</span></button>
+          <button id="episodes" class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>Xem các tập</button>
+        </div>
+        <p id="status" role="status" hidden></p>
+        <a id="strip-download" class="comic-download" hidden>Tải ảnh truyện</a>
+      </section>
+      <section id="archive" aria-labelledby="archive-title" hidden>
+        <header class="masthead archive-head">
+          <button id="back" class="back" type="button" aria-label="Quay lại cảnh"><svg class="icon" aria-hidden="true"><use href="#icon-back"/></svg></button>
+          <h2 id="archive-title">Các tập</h2>
+        </header>
+        <p id="archive-count" class="archive-count"></p>
+        <ol id="episode-list" class="episode-list"></ol>
+      </section>
+    </main>
+    <script type="module" src="app.js?v=50tap11"></script>
+  </body>
+</html>

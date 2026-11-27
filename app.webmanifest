@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Bấm Cho Vui",
+  "short_name": "Bấm Cho Vui",
+  "lang": "vi",
+  "description": "Mỗi ngày một mẩu truyện tranh ngắn với Cục Lười và Mừng.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7eb",
+  "theme_color": "#fbf7eb",
+  "icons": [
+    { "src": "assets/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "assets/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,26 @@
+# Bấm Cho Vui
+
+Bản web ưu tiên điện thoại. Cục Lười và Mừng có 50 mẩu truyện đời thường, mỗi mẩu ba khung tranh tĩnh có lời thoại.
+
+## Chạy trên máy
+
+```text
+node server.mjs
+```
+
+- [Chế độ đọc theo lịch](http://127.0.0.1:5173/)
+- [Chế độ xem thử đủ 50 tập](http://127.0.0.1:5173/?thu=1)
+
+Lần đầu, app mở ba truyện và đưa người đọc tới tập 1. Các ngày kế tiếp mở thêm một truyện mỗi ngày theo lịch địa phương của thiết bị, kể cả khi bỏ qua vài ngày. Mở app sẽ gợi ý truyện chưa xem tiếp theo. Bấm **Các tập** để đọc lại. Chế độ xem thử mở đủ 50 tập và giữ nguyên tiến độ của chế độ thường.
+
+**Chia sẻ** ghép ba khung và lời thoại thành một ảnh PNG ngay trên máy. Bấm **Tải ảnh truyện** để lưu tệp, hoặc **Gửi ảnh truyện** nếu trình duyệt hỗ trợ chia sẻ tệp.
+
+Sau lần tải đầu, service worker lưu toàn bộ truyện để đọc offline. Trên điện thoại, bản web cần được phục vụ qua HTTPS để cài từ trình duyệt và dùng offline. Dữ liệu truyện và phần vẽ có thể dùng lại khi đóng gói ứng dụng Android ở bước tiếp theo.
+
+## Triển khai web
+
+Workflow `Publish Bấm Cho Vui` kiểm tra dữ liệu truyện và đóng gói bản web khi đẩy lên nhánh `main` hoặc chạy thủ công. Trong **Settings → Pages** của repo, đặt nguồn triển khai là **GitHub Actions**. Các tệp của web dùng đường dẫn tương đối để chạy được ở thư mục `/bam-cho-vui/`.
+
+## Hình ảnh
+
+Hình nền và hai dáng Cục Lười trong `assets/` giữ nét sổ tay của bản thử đầu. `season.js` chứa kịch bản và bố cục 43 truyện mới. `season-art.js` vẽ các đạo cụ dùng trong các khung mới. Mỗi khung có bố cục và lời thoại riêng, giữ nguyên trên màn hình đến khi người đọc cuộn tiếp.
