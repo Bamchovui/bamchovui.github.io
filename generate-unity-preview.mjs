@@ -28,6 +28,7 @@ const received = new Promise((ready) => { rendered = ready; });
 const page = `<!doctype html><meta charset="utf-8"><pre id="result">working</pre>
 <script type="module">
 import { episodes, drawPanel, loadScene } from "./scenes.js";
+import { storyFor, speakerName } from "./locale.js";
 const result = document.getElementById("result");
 try {
   const canvas = document.createElement("canvas");
@@ -36,15 +37,30 @@ try {
   const ctx = canvas.getContext("2d", { alpha: false });
   const frames = [];
   const catalogue = [];
+  const linesFor = (panel, language) => panel.lines.map(line => typeof line === "string"
+    ? { text: line } : { who: speakerName(line.who, language), text: line.text });
   for (const [index, episode] of episodes.entries()) {
     const images = await loadScene(index);
+    const english = storyFor(episode, "en");
     const panels = episode.panels.map((panel, panelIndex) => {
-      drawPanel(ctx, index, panelIndex, images);
-      const image = episode.slug + "-" + (panelIndex + 1) + ".jpg";
-      frames.push({ image, data: canvas.toDataURL("image/jpeg", 0.88).split(",")[1] });
-      return { image, lines: panel.lines.map(line => typeof line === "string" ? { text: line } : line) };
+      const name = episode.slug + "-" + (panelIndex + 1);
+      const image = name + ".jpg";
+      const render = (language) => {
+        drawPanel(ctx, index, panelIndex, images, language);
+        return canvas.toDataURL("image/jpeg", 0.88).split(",")[1];
+      };
+      const data = render("vi");
+      frames.push({ image, data });
+      const entry = { image, lines: linesFor(panel, "vi") };
+      if (english.language === "en") {
+        const englishData = render("en");
+        entry.englishImage = englishData === data ? image : name + "-en.jpg";
+        entry.englishLines = linesFor(english.panels[panelIndex], "en");
+        if (englishData !== data) frames.push({ image: entry.englishImage, data: englishData });
+      }
+      return entry;
     });
-    catalogue.push({ slug: episode.slug, title: episode.title, panels });
+    catalogue.push({ slug: episode.slug, title: episode.title, englishTitle: english.language === "en" ? english.title : undefined, panels });
   }
   await fetch("/preview-result", { method: "POST", body: JSON.stringify({ frames, catalogue }) });
 } catch (error) {
@@ -94,7 +110,7 @@ try {
       setTimeout(() => reject(new Error("The reader preview did not finish rendering.")), 75_000).unref();
     })
   ]);
-  if (error || catalogue.length < 50 || frames.length !== catalogue.length * 3)
+  if (error || catalogue.length < 50 || frames.length < catalogue.length * 3 || frames.length > catalogue.length * 6)
     throw new Error(error ?? "Unexpected preview panel count.");
   await mkdir(output, { recursive: true });
   for (const { image, data } of frames) await writeFile(resolve(output, image), Buffer.from(data, "base64"));
