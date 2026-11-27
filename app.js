@@ -1,6 +1,6 @@
 import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=100tap4";
 import { daysUntil, firstUnread, localDay, mergeRelease, releaseState } from "./release.js?v=100tap4";
-import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=100tap4";
+import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=100tap6";
 
 const get = (id) => document.getElementById(id);
 const player = get("player");
@@ -363,10 +363,17 @@ document.addEventListener("visibilitychange", checkNewEpisode);
 if (!preview) setInterval(checkNewEpisode, 60_000);
 openEpisode(preview ? 0 : firstUnread(release));
 if (supportsAccounts) {
-  import("./web-account.js?v=accounts2").then(({ startAccount }) => {
+  import("./web-account.js?v=accounts3").then(({ startAccount }) => {
     account = startAccount({
       button: get("account-action"),
       status: get("account-status"),
+      prompt: {
+        panel: get("account-prompt"),
+        title: get("account-prompt-title"),
+        description: get("account-prompt-description"),
+        action: get("account-prompt-action"),
+        close: get("account-prompt-close")
+      },
       text: key => copy[key],
       switchProfile,
       current() {

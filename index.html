@@ -8,7 +8,7 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
     <link rel="manifest" href="app.webmanifest">
-    <link rel="stylesheet" href="style.css?v=100tap4">
+    <link rel="stylesheet" href="style.css?v=100tap6">
     <title>Bấm Cho Vui</title>
   </head>
   <body>
@@ -81,6 +81,12 @@
         <ol id="episode-list" class="episode-list"></ol>
       </section>
     </main>
-    <script type="module" src="app.js?v=100tap5"></script>
+    <aside id="account-prompt" class="account-prompt" aria-labelledby="account-prompt-title" hidden>
+      <h2 id="account-prompt-title"></h2>
+      <button id="account-prompt-close" class="account-prompt-close" type="button"><span aria-hidden="true">×</span></button>
+      <p id="account-prompt-description"></p>
+      <button id="account-prompt-action" class="button account-action" type="button"></button>
+    </aside>
+    <script type="module" src="app.js?v=100tap6"></script>
   </body>
 </html>

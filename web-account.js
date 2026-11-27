@@ -1,8 +1,9 @@
 import { firebaseConfig } from "./firebase-config.js?v=accounts2";
 
 const sdk = "https://www.gstatic.com/firebasejs/13.4.0/";
+const dismissalKey = "bam-cho-vui:sign-in-prompt-dismissed";
 
-export function startAccount({ button, status, text, switchProfile, current, merge, apply }) {
+export function startAccount({ button, status, prompt, text, switchProfile, current, merge, apply }) {
   if (!firebaseConfig?.projectId || !firebaseConfig?.apiKey || !firebaseConfig?.authDomain) return;
   button.closest(".account-bar").hidden = false;
   let session;
@@ -14,11 +15,27 @@ export function startAccount({ button, status, text, switchProfile, current, mer
   let firstSync = false;
   let detail = "";
   let timer;
+  let checkedAuth = false;
+  let offerPrompt = false;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(dismissalKey) === "1"; } catch {}
+
+  function dismissPrompt() {
+    dismissed = true;
+    try { localStorage.setItem(dismissalKey, "1"); } catch {}
+    render();
+  }
 
   function render() {
     button.textContent = text(uid ? "signOut" : "signIn");
     button.disabled = busy || (!session && Boolean(connecting));
     status.textContent = detail ? text(detail) : "";
+    prompt.panel.hidden = !session || !offerPrompt || dismissed || Boolean(uid) || !navigator.onLine;
+    prompt.title.textContent = text("signInPrompt");
+    prompt.description.textContent = text("signInPromptDescription");
+    prompt.action.textContent = text("signIn");
+    prompt.action.disabled = busy;
+    prompt.close.setAttribute("aria-label", text("closeSignInPrompt"));
   }
 
   function queue(delay = 500) {
@@ -57,6 +74,9 @@ export function startAccount({ button, status, text, switchProfile, current, mer
     if (!navigator.onLine) return Promise.reject(new Error("Offline"));
     if (!connecting) connecting = firebaseSession(user => {
       const next = user?.uid;
+      if (!checkedAuth) offerPrompt = !next;
+      checkedAuth = true;
+      if (next) offerPrompt = false;
       if (uid === next && uid) return;
       uid = next;
       pending = false;
@@ -79,7 +99,7 @@ export function startAccount({ button, status, text, switchProfile, current, mer
     return connecting;
   }
 
-  button.addEventListener("click", async () => {
+  async function accountAction() {
     busy = true;
     detail = "";
     render();
@@ -98,7 +118,17 @@ export function startAccount({ button, status, text, switchProfile, current, mer
       busy = false;
       render();
     }
-  });
+  }
+
+  button.addEventListener("click", accountAction);
+  prompt.action.addEventListener("click", accountAction);
+  prompt.close.addEventListener("click", dismissPrompt);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !prompt.panel.hidden) {
+      event.stopImmediatePropagation();
+      dismissPrompt();
+    }
+  }, true);
 
   function resume() {
     if (navigator.onLine) connect().then(() => queue()).catch(() => {});

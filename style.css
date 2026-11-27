@@ -77,6 +77,36 @@ body { margin: 0; min-height: 100dvh; padding: 22px 18px; }
 .account-bar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 8px; }
 #account-status { margin: 0 auto 0 0; color: var(--soft-ink); font-size: .83rem; }
 .account-action { min-height: 40px; padding: 4px 9px; font-size: .86rem; flex: none; }
+.account-prompt {
+  position: fixed;
+  z-index: 2;
+  inset-inline-end: max(14px, env(safe-area-inset-right));
+  inset-block-end: max(14px, env(safe-area-inset-bottom));
+  width: min(290px, calc(100% - 30px));
+  padding: 13px 14px;
+  background: var(--paper);
+  border: 1.4px solid var(--ink);
+  border-radius: 11px 9px 12px 8px;
+  box-shadow: 2px 4px 0 #28241f24;
+}
+.account-prompt h2 { padding-inline-end: 34px; font-size: 1.05rem; line-height: 1.3; letter-spacing: normal; }
+.account-prompt p { margin: 5px 24px 10px 0; color: var(--soft-ink); font-size: .86rem; }
+.account-prompt .account-action { background: var(--yellow); }
+.account-prompt-close {
+  position: absolute;
+  inset: 4px 4px auto auto;
+  min-width: 38px;
+  min-height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.account-prompt-close:hover { background: #f1ead9; }
+.account-prompt-close:focus-visible { outline: 3px solid #9a591d; }
 .intro { padding: 20px 0 22px; }
 .edition { margin: 0 0 6px; font-size: .86rem; font-weight: 700; letter-spacing: .075em; }
 h1 { margin: 0 0 5px; line-height: 1.15; font-size: clamp(1.85rem, 6.1vw, 3rem); font-weight: 850; letter-spacing: -.045em; }
