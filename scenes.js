@@ -1,7 +1,7 @@
-import { season } from "./season.js?v=100tap1";
-import { seasonTwo } from "./season-two.js?v=100tap1";
-import { drawSeasonPanel } from "./season-art.js?v=100tap1";
-import { english } from "./english.js?v=100tap1";
+import { season } from "./season.js?v=100tap3";
+import { seasonTwo } from "./season-two.js?v=100tap3";
+import { drawSeasonPanel } from "./season-art.js?v=100tap3";
+import { english } from "./english.js?v=100tap3";
 
 const cu = (text) => ({ who: "Cục Lười", text });
 const mung = (text) => ({ who: "Mừng", text });
@@ -346,7 +346,7 @@ function hangLaundry(ctx, raining) {
   }
 }
 
-function roomBackdrop(ctx, background, room) {
+function roomBackdrop(ctx, background, room, hideClock = false) {
   ctx.fillStyle = paper;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   // Keep the square drawings in proportion and crop from their quiet upper area.
@@ -368,6 +368,19 @@ function roomBackdrop(ctx, background, room) {
     ctx.globalAlpha = .76;
   }
   ctx.drawImage(background, 0, sourceTop, sourceWidth, sourceHeight, 0, HEIGHT - scaledHeight, scaledWidth, scaledHeight);
+  if (hideClock) {
+    // Replace the baked-in alarm with the quiet wall just above it.
+    const left = 648;
+    const top = 106;
+    const width = WIDTH - left;
+    const height = 143;
+    const sourceScale = sourceWidth / WIDTH;
+    const wallTop = sourceTop + (top - height - (HEIGHT - scaledHeight)) * sourceScale;
+    ctx.drawImage(background, left * sourceScale, wallTop, width * sourceScale, height * sourceScale,
+      left, top, width, height);
+    ctx.strokeStyle = "#75675b";
+    line(ctx, [[649, 238], [710, 234], [778, 235], [796, 241]]);
+  }
   ctx.restore();
 }
 
@@ -409,10 +422,13 @@ export function drawPanel(ctx, index, panelIndex, assets, language = "vi") {
       inkBox(ctx, 641, 282, 83, 75, "#e7d5bd");
       line(ctx, [[644, 309], [719, 308]]);
     } else {
-      roomBackdrop(ctx, assets.background, room);
+      roomBackdrop(ctx, assets.background, room,
+        ["chuong-cuoi", "den-tu-dong", "ngu-som-mai"].includes(slug));
     }
     drawSeasonPanel(ctx, drawing, {
-      lazy: ({ x, y, face, size, tilt }) => actor(ctx, face === "surprised" ? assets.surprised : assets.calm, x, y, size, tilt, 1, ["calm", "surprised"].includes(face) ? undefined : face, slug === "doi-tat"),
+      lazy: ({ x, y, face, size, tilt }) => actor(ctx, face === "surprised" ? assets.surprised : assets.calm,
+        x, y, size, tilt, 1, ["calm", "surprised"].includes(face) ? undefined : face,
+        slug === "doi-tat" || (slug === "mang-giay-vua" && panelIndex > 0)),
       friend: ({ x, y, size, tilt, face }) => friend(ctx, room === 3 ? x - 12 : x, room === 3 ? y + 7 : y, size, tilt, face)
     }, language);
     ctx.restore();

@@ -1,6 +1,6 @@
-import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=100tap1";
-import { daysUntil, firstUnread, localDay, releaseState } from "./release.js?v=100tap1";
-import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=100tap1";
+import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=100tap3";
+import { daysUntil, firstUnread, localDay, releaseState } from "./release.js?v=100tap3";
+import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=100tap3";
 
 const get = (id) => document.getElementById(id);
 const player = get("player");
@@ -265,7 +265,7 @@ async function shareEpisode() {
       showStatus(copy.creatingImage);
       const source = assets;
       const imageLanguage = language;
-      const { makeStrip } = await import("./export.js?v=100tap1");
+      const { makeStrip } = await import("./export.js?v=100tap3");
       const file = await makeStrip(index, source, imageLanguage);
       if (current !== request) return;
       shareFile = file;

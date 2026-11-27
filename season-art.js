@@ -100,12 +100,16 @@ function phone(ctx, variant) {
     return;
   }
   sketchBox(ctx, 48, 82, pink);
-  if (["off", "count", "2999", "3000", "1%", "shoes", "wave"].includes(variant)) {
+  if (["off", "count", "2999", "3000", "1%", "shoes", "wave", "video"].includes(variant)) {
     path(ctx, "M-18-27Q0-31 18-27L17 27Q0 30-16 28Z", variant === "off" ? "#534740" : cream);
     if (variant === "shoes") {
       path(ctx, "M-13 4Q-10-5-5-5Q-3 3 2 9Q-2 13-12 11ZM2-3Q6-13 12-13Q12-3 17 1Q15 7 4 5Z", gold);
     } else if (variant === "wave") {
       path(ctx, "M-14 2h5l3-5 5 10 4-20 4 19 2-3h5");
+    } else if (variant === "video") {
+      path(ctx, "M-11 6q-7-16 4-23q-1-6 5-3q14 0 15 26q-8 6-24 0Z", mauve);
+      path(ctx, "M-7-5h2m9-1h2m-8 8 5 1");
+      dot(ctx, 9, 19, 4, gold);
     } else if (variant !== "off") text(ctx, variant === "count" ? "…" : variant, 0, 5, 33);
     return;
   }
@@ -141,9 +145,14 @@ function pillow(ctx, variant) {
 function tin(ctx, variant) {
   path(ctx, "M-48-14Q0-21 47-15L43 28Q2 37-44 27Z", blue);
   path(ctx, "M-50-18Q-10-23 47-19L50-7Q6-1-48-7Z", "#c8cdd0");
-  if (variant === "open") {
+  if (variant === "open" || variant === "sewing") {
     path(ctx, "M-45-26L2-54 25-47-42-16Z", blue);
-    ctx.save(); ctx.translate(10, -14); ctx.scale(.55, .47); cookie(ctx); ctx.restore();
+    if (variant === "sewing") {
+      path(ctx, "M-13-25l23-1 2 15-26 1Z", pink);
+      path(ctx, "M-14-21l25-1m-24 5 24-1m-25 7 27-1m1 0q15 6 18-3");
+    } else {
+      ctx.save(); ctx.translate(10, -14); ctx.scale(.55, .47); cookie(ctx); ctx.restore();
+    }
   } else {
     dot(ctx, 5, 10, 9, gold);
     dot(ctx, 2, 9, 1.7);
@@ -215,14 +224,26 @@ function closedBook(ctx, variant) {
   }
 }
 
-function cup(ctx) {
+function cup(ctx, variant) {
   path(ctx, "M-24-20Q2-27 22-20L18 21Q-1 28-18 21Z", "#ebcd9e");
+  if (variant === "water" || variant === "mud") {
+    path(ctx, "M-22-20Q1-25 21-20Q1-12-22-20Z", variant === "water" ? blue : "#987352");
+  }
   path(ctx, "M22-10q26-5 18 12-5 10-20 8M-22-20Q0-12 20-20");
   path(ctx, "M-4-3q8-4 12 0");
 }
 
 function tray(ctx, variant) {
   path(ctx, "M-55-14Q-8-22 51-14L61 19Q9 29-63 21Z", "#c8b3aa");
+  if (variant === "bread") {
+    path(ctx, "M-47 4Q-50-8-32-13l60-8q25-1 24 10q-2 13-24 17L-20 17Q-42 19-47 4Z", "#e6ac68");
+    path(ctx, "M-26-7l9 12m6-16 9 12m7-15 8 13m8-16 8 12");
+    return;
+  }
+  if (variant === "melted") {
+    path(ctx, "M-31 3q13-11 25-6l18-3q25-1 23 10q-5 7-22 8l-28 2q-22 0-16-11Z", blue);
+    return;
+  }
   const count = variant === "full" ? 5 : variant === "few" ? 2 : variant === "empty" ? 0 : 3;
   for (let i = 0; i < count; i += 1) {
     ctx.save(); ctx.translate(-39 + i * 19, i % 2 ? 7 : 0); ctx.scale(.25, .25); cookie(ctx); ctx.restore();
@@ -232,6 +253,11 @@ function tray(ctx, variant) {
 
 function recipe(ctx, variant) {
   path(ctx, "M-38-43L39-40 36 42-42 38Z", cream);
+  if (variant === "clean") return;
+  if (variant === "dots") {
+    for (let i = 0; i < 5; i++) dot(ctx, -23 + i * 11, -4 + i % 2 * 3, 2.5, ink);
+    return;
+  }
   if (variant) text(ctx, variant === "done" ? "VIẾT DANH SÁCH" : variant === "blank" ? "VIỆC CẦN LÀM" : variant, -1, -14, 61);
   if (variant === "done") path(ctx, "M-12 6l10 11 25-26");
   else if (variant !== "blank") path(ctx, "M-26 5l51 1m-52 11 46 1m-46 10 33 1");
@@ -255,10 +281,14 @@ function ticket(ctx, variant) {
 function camera(ctx, variant) {
   sketchBox(ctx, 81, 49, "#8f7d78");
   path(ctx, "M-15-25l6-10h17l7 11Z", cream);
-  if (variant === "portrait") {
+  if (variant === "portrait" || variant === "cookie") {
     path(ctx, "M-30-16l57 1-2 29-56 2Z", cream);
-    path(ctx, "M-15 10q-5-22 15-22 22 3 15 22Z", gold);
-    path(ctx, "M-7 0l1 0m10 0h1m-9 4q5 6 11 0");
+    if (variant === "cookie") {
+      ctx.save(); ctx.scale(.44, .44); cookie(ctx); ctx.restore();
+    } else {
+      path(ctx, "M-15 10q-5-22 15-22 22 3 15 22Z", gold);
+      path(ctx, "M-7 0l1 0m10 0h1m-9 4q5 6 11 0");
+    }
   } else {
     path(ctx, "M-15 2Q-14-15 3-15Q20-15 20 2Q18 17 3 17Q-14 18-15 2Z", "#c2d1d3");
   }
@@ -316,7 +346,10 @@ const drawings = {
     ctx.strokeStyle = "#a64d40";
     path(ctx, variant === "loop" ? "M-64-3C-47 14-20 11-20 1C-12-9 7 12-8 13C-17 11-1 1 22 6Q37 2 43-14" : "M-66 21Q-46 24-36 14T28 4Q47-4 65-22");
   },
-  sock: (ctx, variant) => socks(ctx, variant === "blue" ? blue : gold),
+  sock: (ctx, variant) => {
+    socks(ctx, variant === "blue" ? blue : gold);
+    if (variant === "hole") path(ctx, "M-33 17q1-8 10-6q9 4 2 10q-8 5-12-4Z", "#86634b");
+  },
   speaker: (ctx) => { sketchBox(ctx, 51, 66, mauve); dot(ctx, 0, 1, 13); dot(ctx, 0, 1, 8, blue); },
   cake: (ctx) => { path(ctx, "M-42-8Q-3-27 39-9l-1 33q-34 15-82 1Z", cream); path(ctx, "M-42-7q6 12 13 4t16 1 19 0 18-1 15-3"); candle(ctx); },
   book: closedBook,
@@ -326,12 +359,13 @@ const drawings = {
   umbrella: (ctx) => { path(ctx, "M-65-9Q-42-62 0-62Q49-62 68-9Q43-23 23-8Q1-20-22-7Q-42-21-65-9Z", mauve); path(ctx, "M0-61l2 122q0 17 15 11m-16-130q-14 18-25 50m25-50q17 20 23 48"); },
   drops: (ctx) => path(ctx, "M-15-21q-15 17-6 19t6-19Zm24 13q-11 14-3 17t3-17Z", blue),
   earbuds: (ctx, variant) => {
-    if (variant !== "single" && variant !== "beep") {
+    if (!["single", "beep", "sealed"].includes(variant)) {
       sketchBox(ctx, 75, 45, "#fff9eb");
       path(ctx, "M-36-9q36-8 70 0");
       path(ctx, "M9-3q10-8 20 0l-3 13-15 1Z", "#c5b8ab");
     }
     path(ctx, "M-10-14q-16 0-14 11 3 8 13 4l-1 13 7 0 2-20q0-7-7-8Z", "#fffcf0");
+    if (variant === "sealed") path(ctx, "M-24-7l13 2-2 7-11-1-5 4-3-3Z", blue);
     if (variant === "beep") {
       path(ctx, "M4-14l12-14m-8 20 18-8m-16 16 16 1");
       text(ctx, "BÍP", 38, -23, 34);
@@ -343,8 +377,16 @@ const drawings = {
     if (variant === "strap") path(ctx, "M52 15q0 42-22 47");
   },
   switch: (ctx) => { sketchBox(ctx, 50, 58, cream); path(ctx, "M-12-12l24-1 0 23-25 3Z", tan); },
-  lamp: (ctx) => { path(ctx, "M-33-29l13-32 36 2 18 30Z", gold); path(ctx, "M1-24v60m-19 3 44-1m-58-58-8 9m70-11 10 11"); },
+  lamp: (ctx, variant) => {
+    path(ctx, "M-33-29l13-32 36 2 18 30Z", variant === "off" ? "#cab488" : gold);
+    path(ctx, variant === "off" ? "M1-24v60m-19 3 44-1" : "M1-24v60m-19 3 44-1m-58-58-8 9m70-11 10 11");
+  },
   blanket: (ctx, variant) => {
+    if (variant === "draped") {
+      path(ctx, "M-78 18Q-68-17-38-20Q1-35 33-21Q63-18 79 17Q52 30 24 23Q-8 32-32 25Q-58 31-78 18Z", pink);
+      path(ctx, "M-39-14q-6 17-5 33m70-34q9 12 10 27m-40-12 4 12");
+      return;
+    }
     const layers = variant === "stack" ? 3 : 1;
     for (let i = 0; i < layers; i += 1) {
       ctx.save(); ctx.translate(0, -i * 14);
@@ -353,9 +395,9 @@ const drawings = {
       ctx.restore();
     }
   },
-  flour: (ctx) => {
+  flour: (ctx, variant) => {
     for (const [x, y, size] of [[-31,-5,5],[-27,8,8],[-15,11,5],[-6,-12,6],[8,8,7],[0,21,5],[11,21,3],[19,-6,4],[24,13,5]]) {
-      dot(ctx, x, y, size, "#fff8ec");
+      dot(ctx, x, y, size, variant === "dust" ? "#b9a69a" : "#fff8ec");
       dot(ctx, x + size + 2, y - 3, 1, "#c7a990");
     }
   },
@@ -377,7 +419,15 @@ const drawings = {
     }
     path(ctx, "M-13-8l18-5 12 13-5 15-22 0Z", "#d9e7e6");
   },
-  shoes: (ctx) => {
+  shoes: (ctx, variant) => {
+    if (variant === "boot") {
+      path(ctx, "M-57-18Q-37-26-17-18L-14 2 32 4Q49 9 48 21Q-10 30-56 21Z", "#bd8977");
+      path(ctx, "M-56 16q50 10 103 0m-66-14 11 1m-7 6 12 0");
+      path(ctx, "M-54-17q19-9 37-1l-1 8q-18-3-35 1Z", "#725b51");
+      path(ctx, "M67-8q11-5 22-2l5 14 18 5q7 3 6 12l-48 4Z", "#c7947c");
+      path(ctx, "M70 21q24 0 47-4m-23-8 7 1");
+      return;
+    }
     path(ctx, "M-51-16l22-1 12 19 22 7 1 12-58-1Z", "#bd8977");
     path(ctx, "M4-19l17 1 12 16 22 7-2 13-46-1Z", "#c7947c");
     path(ctx, "M-50 16h54m4-2 45-1m-30-19 10-3m-60 5 9-4");
