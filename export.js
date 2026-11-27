@@ -1,4 +1,5 @@
-import { HEIGHT, WIDTH, drawPanel, episodes } from "./scenes.js?v=50tap11";
+import { HEIGHT, WIDTH, drawPanel, episodes } from "./scenes.js?v=50tap12";
+import { speakerName, storyFor, words } from "./locale.js?v=50tap12";
 
 function wrap(ctx, text, width) {
   const rows = [];
@@ -23,15 +24,15 @@ const dialogueFont = '600 30px "Segoe UI", system-ui, sans-serif';
 const paper = "#f9f3e8";
 const ink = "#332922";
 
-export async function makeStrip(index, assets) {
-  const { title, slug, panels } = episodes[index];
+export async function makeStrip(index, assets, requestedLanguage = "vi") {
+  const { title, slug, panels, language } = storyFor(episodes[index], requestedLanguage);
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   canvas.width = WIDTH;
   ctx.font = dialogueFont;
   const blocks = panels.map(({ lines }) => lines.map((dialogue) => ({
     colors: typeof dialogue === "string" ? [paper, ink] : dialogue.who === "Mừng" ? ["#f1e8f1", "#654b68"] : ["#fffdf7", "#6d4b30"],
-    who: typeof dialogue === "string" ? "" : dialogue.who,
+    who: typeof dialogue === "string" ? "" : speakerName(dialogue.who, language),
     rows: wrap(ctx, typeof dialogue === "string" ? dialogue : dialogue.text, innerWidth - 40)
   })));
   const panelHeight = (lines) => HEIGHT + 16 + lines.reduce((sum, line) => sum + line.rows.length * lineHeight + (line.who ? 24 : 0) + 18, 0);
@@ -40,9 +41,9 @@ export async function makeStrip(index, assets) {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = ink;
   ctx.font = '700 22px "Segoe UI", system-ui, sans-serif';
-  ctx.fillText("BẤM CHO VUI", inset, 44);
+  ctx.fillText(words(requestedLanguage).brand.toLocaleUpperCase(requestedLanguage), inset, 44);
   ctx.font = '800 47px "Segoe UI", system-ui, sans-serif';
-  ctx.fillText(title, inset, 105);
+  ctx.fillText(title, inset, 105, innerWidth);
   const art = document.createElement("canvas");
   art.width = WIDTH;
   art.height = HEIGHT;
@@ -74,7 +75,7 @@ export async function makeStrip(index, assets) {
       }
       y += 18;
     }
-    drawPanel(artCtx, index, panelIndex, assets);
+    drawPanel(artCtx, index, panelIndex, assets, language);
     ctx.drawImage(art, inset, y, innerWidth, innerWidth * HEIGHT / WIDTH);
     ctx.restore();
     ctx.beginPath();

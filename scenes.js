@@ -1,5 +1,6 @@
-import { season } from "./season.js?v=50tap11";
-import { drawSeasonPanel } from "./season-art.js?v=50tap11";
+import { season } from "./season.js?v=50tap12";
+import { drawSeasonPanel } from "./season-art.js?v=50tap12";
+import { english } from "./english.js?v=50tap12";
 
 const cu = (text) => ({ who: "Cục Lười", text });
 const mung = (text) => ({ who: "Mừng", text });
@@ -42,6 +43,9 @@ export const episodes = [
   ] },
   ...season
 ];
+for (const episode of episodes) {
+  if (Object.hasOwn(english, episode.slug)) episode.english = english[episode.slug];
+}
 
 export const WIDTH = 800;
 export const HEIGHT = 360;
@@ -350,7 +354,7 @@ const closerViews = {
   "book-photo": [419, 241, 1.14]
 };
 
-export function drawPanel(ctx, index, panelIndex, assets) {
+export function drawPanel(ctx, index, panelIndex, assets, language = "vi") {
   const { room, slug, panels } = episodes[index];
   const { art, drawing } = panels[panelIndex];
   ctx.save();
@@ -384,7 +388,7 @@ export function drawPanel(ctx, index, panelIndex, assets) {
     drawSeasonPanel(ctx, drawing, {
       lazy: ({ x, y, face, size, tilt }) => actor(ctx, face === "surprised" ? assets.surprised : assets.calm, x, y, size, tilt, 1, ["calm", "surprised"].includes(face) ? undefined : face, slug === "doi-tat"),
       friend: ({ x, y, size, tilt }) => friend(ctx, room === 3 ? x - 12 : x, room === 3 ? y + 7 : y, size, tilt)
-    });
+    }, language);
     ctx.restore();
     return;
   }

@@ -8,7 +8,7 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
     <link rel="manifest" href="app.webmanifest">
-    <link rel="stylesheet" href="style.css?v=50tap11">
+    <link rel="stylesheet" href="style.css?v=50tap12">
     <title>Bấm Cho Vui</title>
   </head>
   <body>
@@ -41,8 +41,13 @@
     <main class="notebook">
       <section id="player" aria-labelledby="title">
         <header class="masthead">
-          <span class="brand"><svg class="icon smile" aria-hidden="true"><use href="#icon-smile"/></svg>Bấm Cho Vui</span>
-          <button id="top-episodes" class="button small" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-film"/></svg>Các tập</button>
+          <span class="brand"><svg class="icon smile" aria-hidden="true"><use href="#icon-smile"/></svg><span data-copy="brand">Bấm Cho Vui</span></span>
+          <div class="header-tools">
+            <button id="top-episodes" class="button small" type="button" aria-label="Các tập"><svg class="icon" aria-hidden="true"><use href="#icon-film"/></svg><span data-copy="episodes">Các tập</span></button>
+            <select id="player-language" class="language-select" aria-label="Ngôn ngữ / Language">
+              <option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option>
+            </select>
+          </div>
         </header>
         <div class="intro">
           <p class="edition" id="edition">TẬP 01 / 50</p>
@@ -51,24 +56,27 @@
         <ol id="comic" class="comic" aria-label="Ba khung truyện" aria-busy="true"></ol>
         <div class="continue-reading">
           <button id="next-episode" class="button" type="button" hidden><span id="next-label"></span><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></button>
-          <p id="next-note" hidden>Tập tiếp theo mở vào ngày mai.</p>
+          <p id="next-note" data-copy="wait" hidden>Tập tiếp theo mở vào ngày mai.</p>
         </div>
         <div class="actions">
           <button id="share" class="button" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#icon-share"/></svg><span id="share-label">Chia sẻ</span></button>
-          <button id="episodes" class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>Xem các tập</button>
+          <button id="episodes" class="button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg><span data-copy="seeEpisodes">Xem các tập</span></button>
         </div>
         <p id="status" role="status" hidden></p>
-        <a id="strip-download" class="comic-download" hidden>Tải ảnh truyện</a>
+        <a id="strip-download" class="comic-download" data-copy="download" hidden>Tải ảnh truyện</a>
       </section>
       <section id="archive" aria-labelledby="archive-title" hidden>
         <header class="masthead archive-head">
-          <button id="back" class="back" type="button" aria-label="Quay lại cảnh"><svg class="icon" aria-hidden="true"><use href="#icon-back"/></svg></button>
-          <h2 id="archive-title">Các tập</h2>
+          <button id="back" class="back" type="button" aria-label="Quay lại truyện"><svg class="icon" aria-hidden="true"><use href="#icon-back"/></svg></button>
+          <h2 id="archive-title" data-copy="episodes">Các tập</h2>
+          <select id="archive-language" class="language-select" aria-label="Ngôn ngữ / Language">
+            <option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option>
+          </select>
         </header>
         <p id="archive-count" class="archive-count"></p>
         <ol id="episode-list" class="episode-list"></ol>
       </section>
     </main>
-    <script type="module" src="app.js?v=50tap11"></script>
+    <script type="module" src="app.js?v=50tap12"></script>
   </body>
 </html>

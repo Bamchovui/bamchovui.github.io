@@ -33,6 +33,25 @@ body { margin: 0; min-height: 100dvh; padding: 22px 18px; }
   border-bottom: 1.5px solid var(--ink);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: -.045em; font-size: clamp(1.24rem, 4.9vw, 2rem); white-space: nowrap; }
+.header-tools { display: flex; align-items: center; gap: 7px; }
+.language-select {
+  min-height: 42px;
+  padding: 5px 4px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .84rem;
+}
+.archive-head .language-select { margin-inline-start: auto; }
+.language-select:focus-visible { outline: 3px solid #9a591d; outline-offset: 2px; }
+@media (max-width: 460px) {
+  .masthead { gap: 5px; }
+  .brand { gap: 4px; font-size: clamp(1.12rem, 5vw, 1.4rem); }
+  #top-episodes { padding-inline: 8px; }
+  #top-episodes span { display: none; }
+}
 .icon { width: 23px; height: 23px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon.smile { width: clamp(32px, 9vw, 46px); height: clamp(32px, 9vw, 46px); stroke-width: 1.45; transform: rotate(-5deg); }
 .button {

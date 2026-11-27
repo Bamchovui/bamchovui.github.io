@@ -15,6 +15,8 @@ Lần đầu, app mở ba truyện và đưa người đọc tới tập 1. Các
 
 **Chia sẻ** ghép ba khung và lời thoại thành một ảnh PNG ngay trên máy. Bấm **Tải ảnh truyện** để lưu tệp, hoặc **Gửi ảnh truyện** nếu trình duyệt hỗ trợ chia sẻ tệp.
 
+Bộ chọn **Tiếng Việt / English** có trên màn đọc và danh sách tập. Lần đầu app dùng tiếng Việt nếu ngôn ngữ thiết bị là tiếng Việt, còn lại dùng tiếng Anh. Lựa chọn được lưu riêng khỏi tiến độ đọc. Bản dịch tên tập, mô tả hình và lời thoại nằm trong `english.js`. Khi thêm hoặc sửa truyện, cập nhật bản dịch theo thứ tự ba khung và các câu thoại trong từng khung.
+
 Sau lần tải đầu, service worker lưu toàn bộ truyện để đọc offline. Trên điện thoại, bản web cần được phục vụ qua HTTPS để cài từ trình duyệt và dùng offline. Dữ liệu truyện và phần vẽ có thể dùng lại khi đóng gói ứng dụng Android ở bước tiếp theo.
 
 ## Triển khai web

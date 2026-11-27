@@ -1,5 +1,6 @@
-import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=50tap11";
-import { firstUnread, localDay, releaseState } from "./release.js?v=50tap11";
+import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=50tap12";
+import { firstUnread, localDay, releaseState } from "./release.js?v=50tap12";
+import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=50tap12";
 
 const get = (id) => document.getElementById(id);
 const player = get("player");
@@ -14,6 +15,31 @@ const stateKey = "bam-cho-vui:50-tap";
 const nextButton = get("next-episode");
 const nextLabel = get("next-label");
 const waitNote = get("next-note");
+const languageSelectors = [get("player-language"), get("archive-language")];
+const urlLanguage = normalizeLanguage(new URLSearchParams(location.search).get("lang"));
+
+function savedLanguage() {
+  try { return normalizeLanguage(localStorage.getItem(languageKey)); } catch { return null; }
+}
+
+let language = urlLanguage ?? savedLanguage() ?? deviceLanguage(navigator.languages?.[0] ?? navigator.language);
+let copy = words(language);
+
+function translateControls() {
+  copy = words(language);
+  document.documentElement.lang = language;
+  document.title = copy.brand;
+  document.querySelector('meta[name="description"]').content = copy.description;
+  for (const node of document.querySelectorAll("[data-copy]"))
+    node.textContent = copy[node.dataset.copy];
+  for (const selector of languageSelectors) {
+    selector.value = language;
+    selector.setAttribute("aria-label", copy.language);
+  }
+  get("top-episodes").setAttribute("aria-label", copy.episodes);
+  get("back").setAttribute("aria-label", copy.back);
+  comic.setAttribute("aria-label", copy.panels);
+}
 
 let release;
 function saveRelease() {
@@ -58,7 +84,7 @@ function openTop(target) {
   target.focus({ preventScroll: true });
 }
 
-function createPanel(panel, index, panelIndex, sources) {
+function createPanel(panel, index, panelIndex, sources, storyLanguage) {
   const row = document.createElement("li");
   row.className = "panel";
   const dialogue = document.createElement("div");
@@ -72,7 +98,7 @@ function createPanel(panel, index, panelIndex, sources) {
       paragraph.className = "bubble";
       const speaker = document.createElement("span");
       speaker.className = "speaker";
-      speaker.textContent = line.who;
+      speaker.textContent = speakerName(line.who, storyLanguage);
       if (line.who === "Mừng") paragraph.classList.add("other");
       paragraph.append(speaker, document.createTextNode(line.text));
     }
@@ -83,12 +109,12 @@ function createPanel(panel, index, panelIndex, sources) {
   canvas.height = HEIGHT;
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", panel.description);
-  drawPanel(canvas.getContext("2d"), index, panelIndex, sources);
+  drawPanel(canvas.getContext("2d"), index, panelIndex, sources, storyLanguage);
   row.append(dialogue, canvas);
   return row;
 }
 
-async function openEpisode(index, { focus = false } = {}) {
+async function openEpisode(index, { focus = false, keepArchive = false } = {}) {
   available = refreshRelease();
   if (index < 0 || index >= available) return;
   const current = ++request;
@@ -101,23 +127,28 @@ async function openEpisode(index, { focus = false } = {}) {
   download.removeAttribute("href");
   share.disabled = true;
   nextButton.disabled = true;
-  shareLabel.textContent = "Chia sẻ";
+  shareLabel.textContent = copy.share;
   showStatus();
-  const episode = episodes[index];
-  get("edition").textContent = "TẬP " + formatIndex(index) + " / " + formatIndex(episodes.length - 1);
+  const episode = storyFor(episodes[index], language);
+  get("edition").textContent = copy.edition(formatIndex(index), formatIndex(episodes.length - 1));
   get("title").textContent = episode.title;
+  get("title").lang = comic.lang = episode.language;
   comic.replaceChildren();
   comic.setAttribute("aria-busy", "true");
-  archive.hidden = true;
-  thumbnails?.disconnect();
-  player.hidden = false;
+  if (!keepArchive) {
+    archive.hidden = true;
+    thumbnails?.disconnect();
+    player.hidden = false;
+  }
   updateNavigation();
   if (focus) openTop(get("title"));
   try {
     const next = await loadScene(index);
     if (current !== request) return;
     assets = next;
-    comic.replaceChildren(...episode.panels.map((panel, panelIndex) => createPanel(panel, index, panelIndex, assets)));
+    comic.replaceChildren(...episode.panels.map((panel, panelIndex) =>
+      createPanel(panel, index, panelIndex, assets, episode.language)));
+    if (episode.language !== language) showStatus(copy.missingEnglish);
     share.disabled = false;
     nextButton.disabled = false;
     available = refreshRelease();
@@ -127,7 +158,7 @@ async function openEpisode(index, { focus = false } = {}) {
       saveRelease();
     }
   } catch {
-    if (current === request) showStatus("Chưa mở được truyện. Thử tải lại ứng dụng.");
+    if (current === request) showStatus(copy.renderFailed);
   } finally {
     if (current === request) comic.setAttribute("aria-busy", "false");
   }
@@ -136,7 +167,7 @@ async function openEpisode(index, { focus = false } = {}) {
 function updateNavigation() {
   const next = selected + 1;
   nextButton.hidden = next >= available;
-  nextLabel.textContent = next < available ? "Đọc tập " + formatIndex(next) : "";
+  nextLabel.textContent = next < available ? copy.next(formatIndex(next)) : "";
   waitNote.hidden = next < available || next >= episodes.length;
 }
 
@@ -150,12 +181,12 @@ function icon(symbol) {
   return svg;
 }
 
-function showArchive() {
+function showArchive({ focus = true } = {}) {
   available = refreshRelease();
   player.hidden = true;
   archive.hidden = false;
-  openTop(get("back"));
-  get("archive-count").textContent = "Đã mở " + available + " / " + episodes.length + " truyện";
+  if (focus) openTop(get("back"));
+  get("archive-count").textContent = copy.count(available, episodes.length);
   thumbnails?.disconnect();
   thumbnails = new IntersectionObserver((entries, observer) => {
     for (const { target, isIntersecting } of entries) {
@@ -163,11 +194,12 @@ function showArchive() {
       observer.unobserve(target);
       const index = Number(target.dataset.episode);
       loadScene(index).then((loaded) => {
-        if (target.isConnected) drawPanel(target.getContext("2d"), index, 0, loaded);
+        if (target.isConnected) drawPanel(target.getContext("2d"), index, 0, loaded, target.dataset.language);
       }).catch(() => {});
     }
   }, { rootMargin: "160px" });
   get("episode-list").replaceChildren(...episodes.map((item, index) => {
+    const story = storyFor(item, language);
     const row = document.createElement("li");
     row.className = "episode";
     const open = index < available;
@@ -177,6 +209,7 @@ function showArchive() {
       thumbnail.width = 240;
       thumbnail.height = 108;
       thumbnail.dataset.episode = index;
+      thumbnail.dataset.language = story.language;
       thumbnails.observe(thumbnail);
     } else {
       thumbnail.className = "locked-thumbnail";
@@ -185,12 +218,14 @@ function showArchive() {
     const heading = document.createElement("div");
     const indexLabel = document.createElement("p");
     const title = document.createElement("h3");
-    indexLabel.textContent = "Tập " + formatIndex(index);
-    title.textContent = item.title;
+    indexLabel.textContent = copy.numbered(formatIndex(index));
+    title.textContent = story.title;
+    title.lang = story.language;
     heading.append(indexLabel, title);
     const action = document.createElement(open ? "button" : "span");
     action.className = open ? "episode-play" : "episode-lock";
-    const label = open ? "Đọc " + item.title : "Mở sau " + (index - available + 1) + " ngày";
+    const days = index - available + 1;
+    const label = open ? copy.read(story.title) : copy.lock(days);
     action.title = label;
     action.setAttribute("aria-label", label);
     if (open) {
@@ -198,7 +233,7 @@ function showArchive() {
       action.type = "button";
       action.addEventListener("click", () => openEpisode(index, { focus: true }));
     } else {
-      action.textContent = index === available ? "Ngày mai" : "+" + (index - available + 1) + " ngày";
+      action.textContent = days === 1 ? copy.tomorrow : copy.days(days);
     }
     row.append(thumbnail, heading, action);
     return row;
@@ -217,7 +252,7 @@ function offerDownload(file) {
   download.href = stripUrl;
   download.download = file.name;
   download.hidden = false;
-  showStatus("Ảnh truyện đã sẵn sàng.");
+  showStatus(copy.imageReady);
 }
 
 async function shareEpisode() {
@@ -227,19 +262,20 @@ async function shareEpisode() {
   try {
     if (!shareFile) {
       share.disabled = true;
-      showStatus("Đang ghép ảnh truyện…");
+      showStatus(copy.creatingImage);
       const source = assets;
-      const { makeStrip } = await import("./export.js?v=50tap11");
-      const file = await makeStrip(index, source);
+      const imageLanguage = language;
+      const { makeStrip } = await import("./export.js?v=50tap12");
+      const file = await makeStrip(index, source, imageLanguage);
       if (current !== request) return;
       shareFile = file;
       offerDownload(file);
-      if (navigator.canShare?.({ files: [file] })) shareLabel.textContent = "Gửi ảnh truyện";
+      if (navigator.canShare?.({ files: [file] })) shareLabel.textContent = copy.shareImage;
       return;
     }
     const file = shareFile;
     if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: episodes[index].title });
+      await navigator.share({ files: [file], title: storyFor(episodes[index], language).title });
     } else {
       offerDownload(file);
       download.focus();
@@ -247,13 +283,31 @@ async function shareEpisode() {
   } catch (error) {
     if (error.name !== "AbortError" && current === request) {
       if (shareFile) offerDownload(shareFile);
-      else showStatus("Chưa tạo được ảnh truyện. Hãy thử lại.");
+      else showStatus(copy.imageFailed);
     }
   } finally {
     if (current === request) share.disabled = false;
   }
 }
 
+function changeLanguage(event) {
+  const next = normalizeLanguage(event.target.value);
+  if (!next || next === language) return;
+  language = next;
+  try { localStorage.setItem(languageKey, language); } catch {}
+  if (urlLanguage) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", language);
+    history.replaceState(null, "", url);
+  }
+  translateControls();
+  const keepArchive = !archive.hidden;
+  if (keepArchive) showArchive({ focus: false });
+  openEpisode(selected, { keepArchive });
+}
+
+translateControls();
+for (const selector of languageSelectors) selector.addEventListener("change", changeLanguage);
 share.addEventListener("click", shareEpisode);
 nextButton.addEventListener("click", () => openEpisode(selected + 1, { focus: true }));
 get("episodes").addEventListener("click", showArchive);

@@ -6,6 +6,13 @@ const mint = "#a7b787";
 const blue = "#b4bdca";
 const mauve = "#c8afd0";
 const tan = "#d8b79a";
+const contextLanguages = new WeakMap();
+const englishLabels = {
+  "MÁY": "PHONE", "CỦA TAO": "MINE", "BỎ": "DONATE", "GIỮ": "KEEP",
+  "VIẾT DANH SÁCH": "MAKE A LIST", "VIỆC CẦN LÀM": "TO-DO",
+  "GIỮ CHỖ": "RESERVED", "CHÂN": "FEET", "ĐỪNG BẤM": "DO NOT RING",
+  "HÔM QUA": "YESTERDAY", "BÍP": "BEEP", "TẬP CUỐI": "THE FINALE", "CUỐI HƠN": "REAL FINALE"
+};
 
 function path(ctx, data, fill) {
   const mark = new Path2D(data);
@@ -27,7 +34,9 @@ function text(ctx, label, x = 0, y = 4, width = 88) {
   ctx.font = '700 13px "Segoe UI",system-ui,sans-serif';
   ctx.textAlign = "center";
   ctx.fillStyle = ink;
-  ctx.fillText(label, x, y, width);
+  const translated = contextLanguages.get(ctx) === "en" && Object.hasOwn(englishLabels, label)
+    ? englishLabels[label] : label;
+  ctx.fillText(translated, x, y, width);
 }
 
 function sketchBox(ctx, w, h, fill) {
@@ -391,7 +400,8 @@ export function supportsProp(kind) {
   return Object.hasOwn(drawings, kind);
 }
 
-export function drawSeasonPanel(ctx, drawing, characters) {
+export function drawSeasonPanel(ctx, drawing, characters, language = "vi") {
+  contextLanguages.set(ctx, language);
   for (const person of drawing.actors) characters[person.kind](person);
   for (const { kind, x, y, scale, variant, tilt } of drawing.props) {
     ctx.save();
