@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { episodes } from "./scenes.js";
 import { supportsProp } from "./season-art.js";
 import { deviceLanguage, hasEnglish, speakerName, storyFor } from "./locale.js";
-import { FIRST_DAY_COUNT, firstUnread, localDay, releaseState } from "./release.js";
+import { FIRST_DAY_COUNT, daysUntil, firstUnread, localDay, releaseState } from "./release.js";
 
-assert.ok(episodes.length >= 50);
+assert.equal(episodes.length, 100);
 assert.equal(new Set(episodes.map(({ slug }) => slug)).size, episodes.length);
 
 for (const episode of episodes) {
@@ -33,11 +33,19 @@ assert.equal(first.available, FIRST_DAY_COUNT);
 assert.equal(firstUnread(first), 0);
 assert.equal(firstUnread({ ...first, seen: [0, 1] }), 2);
 assert.equal(releaseState(first, start, 50).available, 3);
-assert.equal(releaseState(first, start + 1, 50).available, 4);
-assert.equal(releaseState(first, start + 2, 50).available, 5);
-assert.equal(releaseState(first, start + 46, 50).available, 49);
-assert.equal(releaseState(first, start + 47, 50).available, 50);
-assert.equal(releaseState(first, start + 98, 50).available, 50);
+assert.equal(releaseState(first, start + 1, 100).available, 5);
+assert.equal(releaseState(first, start + 2, 100).available, 7);
+assert.equal(releaseState(first, start + 48, 100).available, 99);
+assert.equal(releaseState(first, start + 49, 100).available, 100);
+assert.equal(releaseState(first, start + 98, 100).available, 100);
 assert.equal(releaseState({ ...first, available: 7 }, start - 1, 50).available, 7);
+assert.equal(daysUntil(first, start, 3), 1);
+assert.equal(daysUntil(first, start, 4), 1);
+assert.equal(daysUntil(first, start, 5), 2);
+const migrated = releaseState({ start: start - 200, available: 50, seen: [0, 49] }, start, 100);
+assert.equal(migrated.available, 50);
+assert.deepEqual(migrated.seen, [0, 49]);
+assert.equal(releaseState(migrated, start + 1, 100).available, 52);
+assert.equal(releaseState({ start: start - 5, available: 5, seen: [4] }, start, 100).available, 8);
 
 console.log(`${episodes.length} truyện, ${episodes.length * 3} khung và lịch mở tập hợp lệ.`);

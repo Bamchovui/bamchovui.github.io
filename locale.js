@@ -1,6 +1,6 @@
 const vi = {
   brand: "Bấm Cho Vui",
-  description: "Mỗi ngày một mẩu truyện tranh ngắn với Cục Lười và Mừng.",
+  description: "Mỗi ngày hai mẩu truyện tranh ngắn với Cục Lười và Mừng.",
   language: "Ngôn ngữ / Language",
   episodes: "Các tập",
   seeEpisodes: "Xem các tập",
@@ -29,7 +29,7 @@ const vi = {
 
 const en = {
   brand: "Tap for Fun",
-  description: "A short daily comic with Lazy and Mung.",
+  description: "Two short comics a day with Lazy and Mung.",
   language: "Language / Ngôn ngữ",
   episodes: "Episodes",
   seeEpisodes: "All episodes",

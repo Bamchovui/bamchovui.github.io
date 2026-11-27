@@ -364,6 +364,11 @@ const drawings = {
     path(ctx, "M-57-29l81 2 1 51-84 1Z", variant === "done" ? "#f0c896" : "#a6978d");
     dot(ctx, 46, -12, 8, cream); dot(ctx, 46, 14, 8, cream);
     if (variant === "done") path(ctx, "M-40 12q18 9 37-1m-48-48-8-9m91 12 10-10");
+    if (variant === "open") {
+      path(ctx, "M-53 8q31-15 72-1l-3 14-66 1Z", cream);
+      path(ctx, "M-69-30l-44-13 7 65 37 13Z", "#c8bcb4");
+      path(ctx, "M-77-24l-28-9 4 48 24 8Z", "#9a8d85");
+    }
   },
   ice: (ctx, variant) => {
     if (variant === "tray") {

@@ -1,6 +1,6 @@
-import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=50tap12";
-import { firstUnread, localDay, releaseState } from "./release.js?v=50tap12";
-import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=50tap12";
+import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=100tap1";
+import { daysUntil, firstUnread, localDay, releaseState } from "./release.js?v=100tap1";
+import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=100tap1";
 
 const get = (id) => document.getElementById(id);
 const player = get("player");
@@ -224,7 +224,7 @@ function showArchive({ focus = true } = {}) {
     heading.append(indexLabel, title);
     const action = document.createElement(open ? "button" : "span");
     action.className = open ? "episode-play" : "episode-lock";
-    const days = index - available + 1;
+    const days = open ? 0 : daysUntil(release, localDay(), index);
     const label = open ? copy.read(story.title) : copy.lock(days);
     action.title = label;
     action.setAttribute("aria-label", label);
@@ -265,7 +265,7 @@ async function shareEpisode() {
       showStatus(copy.creatingImage);
       const source = assets;
       const imageLanguage = language;
-      const { makeStrip } = await import("./export.js?v=50tap12");
+      const { makeStrip } = await import("./export.js?v=100tap1");
       const file = await makeStrip(index, source, imageLanguage);
       if (current !== request) return;
       shareFile = file;

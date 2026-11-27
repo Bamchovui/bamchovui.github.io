@@ -1,6 +1,7 @@
-import { season } from "./season.js?v=50tap12";
-import { drawSeasonPanel } from "./season-art.js?v=50tap12";
-import { english } from "./english.js?v=50tap12";
+import { season } from "./season.js?v=100tap1";
+import { seasonTwo } from "./season-two.js?v=100tap1";
+import { drawSeasonPanel } from "./season-art.js?v=100tap1";
+import { english } from "./english.js?v=100tap1";
 
 const cu = (text) => ({ who: "Cục Lười", text });
 const mung = (text) => ({ who: "Mừng", text });
@@ -41,7 +42,8 @@ export const episodes = [
     { lines: [cu("Đợi tí, tao đăng story cái đã.")], art: "book-photo", description: "Cục Lười cầm điện thoại chụp cuốn sách." },
     { lines: [mung("Đọc đến đâu rồi?"), cu("Mười bảy người xem rồi.")], art: "book-views", description: "Cuốn sách vẫn đóng và đã thành đế lót cốc. Cục Lười cười vào màn hình điện thoại." }
   ] },
-  ...season
+  ...season,
+  ...seasonTwo
 ];
 for (const episode of episodes) {
   if (Object.hasOwn(english, episode.slug)) episode.english = english[episode.slug];
@@ -147,7 +149,7 @@ function actor(ctx, asset, x, y, width, angle = 0, wide = 1, expression, redrawF
   ctx.restore();
 }
 
-function friend(ctx, x, y, scale = 1, tilt = 0) {
+function friend(ctx, x, y, scale = 1, tilt = 0, face = "") {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(tilt);
@@ -166,11 +168,35 @@ function friend(ctx, x, y, scale = 1, tilt = 0) {
     ctx.quadraticCurveTo(-38, 8, -46, 4);
     ctx.quadraticCurveTo(-55, 2, -52, -11);
   });
-  line(ctx, [[-43, -83], [-33, -88], [-21, -85]]);
-  line(ctx, [[6, -85], [18, -89], [28, -84]]);
-  line(ctx, [[-37, -69], [-32, -69]]);
-  line(ctx, [[13, -70], [19, -70]]);
-  line(ctx, [[-21, -57], [-13, -56]]);
+  if (face === "wide") {
+    line(ctx, [[-44, -90], [-35, -95], [-23, -91]]);
+    line(ctx, [[8, -92], [18, -96], [29, -90]]);
+    for (const eye of [-34, 18]) {
+      shape(ctx, "#fff7ee", () => ctx.ellipse(eye, -72, 6.5, 8, .1, 0, Math.PI * 2));
+      shape(ctx, ink, () => ctx.ellipse(eye + 2, -70, 1.8, 2.2, 0, 0, Math.PI * 2));
+    }
+    shape(ctx, "#8a698b", () => ctx.ellipse(-8, -52, 5, 6, -.16, 0, Math.PI * 2));
+  } else if (face === "laugh") {
+    line(ctx, [[-43, -71], [-35, -80], [-26, -73]]);
+    line(ctx, [[9, -73], [18, -82], [28, -74]]);
+    shape(ctx, "#7f5a75", () => {
+      ctx.moveTo(-26, -62);
+      ctx.quadraticCurveTo(-11, -56, 5, -64);
+      ctx.quadraticCurveTo(-4, -37, -18, -44);
+    });
+  } else if (face === "doubt") {
+    line(ctx, [[-43, -86], [-33, -89], [-19, -81]]);
+    line(ctx, [[8, -92], [16, -98], [29, -92]]);
+    line(ctx, [[-37, -70], [-27, -70]]);
+    line(ctx, [[13, -72], [25, -73]]);
+    line(ctx, [[-16, -55], [-4, -57], [7, -55]]);
+  } else {
+    line(ctx, [[-43, -83], [-33, -88], [-21, -85]]);
+    line(ctx, [[6, -85], [18, -89], [28, -84]]);
+    line(ctx, [[-37, -69], [-32, -69]]);
+    line(ctx, [[13, -70], [19, -70]]);
+    line(ctx, [[-21, -57], [-13, -56]]);
+  }
   ctx.restore();
 }
 
@@ -387,7 +413,7 @@ export function drawPanel(ctx, index, panelIndex, assets, language = "vi") {
     }
     drawSeasonPanel(ctx, drawing, {
       lazy: ({ x, y, face, size, tilt }) => actor(ctx, face === "surprised" ? assets.surprised : assets.calm, x, y, size, tilt, 1, ["calm", "surprised"].includes(face) ? undefined : face, slug === "doi-tat"),
-      friend: ({ x, y, size, tilt }) => friend(ctx, room === 3 ? x - 12 : x, room === 3 ? y + 7 : y, size, tilt)
+      friend: ({ x, y, size, tilt, face }) => friend(ctx, room === 3 ? x - 12 : x, room === 3 ? y + 7 : y, size, tilt, face)
     }, language);
     ctx.restore();
     return;

@@ -1,6 +1,6 @@
 # Bấm Cho Vui
 
-Bản web ưu tiên điện thoại. Cục Lười và Mừng có 50 mẩu truyện đời thường, mỗi mẩu ba khung tranh tĩnh có lời thoại.
+Bản web ưu tiên điện thoại. Cục Lười và Mừng có 100 mẩu truyện đời thường, mỗi mẩu ba khung tranh tĩnh có lời thoại.
 
 ## Chạy trên máy
 
@@ -9,13 +9,13 @@ node server.mjs
 ```
 
 - [Chế độ đọc theo lịch](http://127.0.0.1:5173/)
-- [Chế độ xem thử đủ 50 tập](http://127.0.0.1:5173/?thu=1)
+- [Chế độ xem thử đủ 100 tập](http://127.0.0.1:5173/?thu=1)
 
-Lần đầu, app mở ba truyện và đưa người đọc tới tập 1. Các ngày kế tiếp mở thêm một truyện mỗi ngày theo lịch địa phương của thiết bị, kể cả khi bỏ qua vài ngày. Mở app sẽ gợi ý truyện chưa xem tiếp theo. Bấm **Các tập** để đọc lại. Chế độ xem thử mở đủ 50 tập và giữ nguyên tiến độ của chế độ thường.
+Lần đầu, app mở ba truyện và đưa người đọc tới tập 1. Các ngày kế tiếp mở thêm hai truyện mỗi ngày theo lịch địa phương của thiết bị, kể cả khi bỏ qua vài ngày. Người đọc đã dùng bản cũ giữ các tập đã mở và bắt đầu tích hai tập từ ngày sau lần cập nhật đầu tiên. Mở app sẽ gợi ý truyện chưa xem tiếp theo. Bấm **Các tập** để đọc lại. Chế độ xem thử mở đủ 100 tập và giữ nguyên tiến độ của chế độ thường.
 
 **Chia sẻ** ghép ba khung và lời thoại thành một ảnh PNG ngay trên máy. Bấm **Tải ảnh truyện** để lưu tệp, hoặc **Gửi ảnh truyện** nếu trình duyệt hỗ trợ chia sẻ tệp.
 
-Bộ chọn **Tiếng Việt / English** có trên màn đọc và danh sách tập. Lần đầu app dùng tiếng Việt nếu ngôn ngữ thiết bị là tiếng Việt, còn lại dùng tiếng Anh. Lựa chọn được lưu riêng khỏi tiến độ đọc. Bản dịch tên tập, mô tả hình và lời thoại nằm trong `english.js`. Khi thêm hoặc sửa truyện, cập nhật bản dịch theo thứ tự ba khung và các câu thoại trong từng khung.
+Bộ chọn **Tiếng Việt / English** có trên màn đọc và danh sách tập. Lần đầu app dùng tiếng Việt nếu ngôn ngữ thiết bị là tiếng Việt, còn lại dùng tiếng Anh. Lựa chọn được lưu riêng khỏi tiến độ đọc. Bản dịch tập 1–50 nằm trong `english.js`. Tập 51–100 giữ hai bản ngôn ngữ cạnh nhau trong `season-two.js`.
 
 Sau lần tải đầu, service worker lưu toàn bộ truyện để đọc offline. Trên điện thoại, bản web cần được phục vụ qua HTTPS để cài từ trình duyệt và dùng offline. Dữ liệu truyện và phần vẽ có thể dùng lại khi đóng gói ứng dụng Android ở bước tiếp theo.
 

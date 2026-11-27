@@ -1,8 +1,9 @@
-const cacheName = "bam-cho-vui-50tap12";
+const cacheName = "bam-cho-vui-100tap1";
 const assets = [
-  "./", "./index.html", "./style.css?v=50tap12", "./app.js?v=50tap12", "./scenes.js?v=50tap12", "./export.js?v=50tap12",
-  "./season.js?v=50tap12", "./season-art.js?v=50tap12", "./release.js?v=50tap12",
-  "./english.js?v=50tap12", "./locale.js?v=50tap12",
+  "./", "./index.html", "./style.css?v=100tap1", "./app.js?v=100tap1", "./scenes.js?v=100tap1", "./export.js?v=100tap1",
+  "./season.js?v=100tap1", "./season-art.js?v=100tap1", "./release.js?v=100tap1",
+  "./season-two.js?v=100tap1",
+  "./english.js?v=100tap1", "./locale.js?v=100tap1",
   "./app.webmanifest", "./assets/icon.svg", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/actor-1.png", "./assets/actor-2.png",
   ...Array.from({ length: 7 }, (_, index) => "./assets/scene-" + (index + 1) + ".jpg")
