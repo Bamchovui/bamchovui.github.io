@@ -76,7 +76,7 @@ export const seasonTwo = [
     p("Cục Lười nheo mặt. Vệt sáng rơi trúng mắt.", "Lazy squints right into the sunbeam.", [note("Rẹt.", "Swish.")], [L(405,323,"frown",295,-.06)], [P("sun",570,82,1.08)], [474,246,1.18]),
     p("Nắng vẫn đầy phòng. Cục Lười úp cuốn sách đang mở lên mắt.", "The room is still bright. Lazy uses an open book as an eye mask.", [l("Ừ, cứ mở. Tao kéo rèm riêng rồi.", "Leave them open. I have my own curtains.")], [M(217,327,1,-.1, "doubt"),L(507,322,"smile",261,-.03)], [P("book",510,217,1.42,"open",-.03),P("sun",660,79,.8)])
   ]),
-  e("keo-xuong-day", "Gọi xuống đây", "Face to Face", 3, [
+  e("keo-xuong-day", "Gọi ngay bên cạnh", "Face to Face", 3, [
     p("Hai đứa ngồi sát nhau. Cục Lười bấm gọi video.", "They sit side by side. Lazy starts a video call.", [m("Sao mày gọi tao? Tao ngồi đây mà.", "Why are you calling me? I'm right here.")], [M(319,324),L(501,324)], [P("phone",438,232,.95,"wave")]),
     p("Cục Lười xoay điện thoại để màn hình bắt được cả hai.", "Lazy angles the phone to fit both faces.", [l("Để tao cho mày coi cái này.", "I want to show you something.")], [M(335,325,1.03,.08),L(480,328,"smile",223,-.08)], [P("phone",414,240,1.22,"wave")], [414,252,1.16]),
     p("Cục Lười đưa điện thoại sang sát mặt Mừng. Mừng quay đầu nhìn thẳng Cục Lười.", "Lazy pushes the screen toward Mung, who turns to look at Lazy in person.", [l("Ủa, nhìn màn hình chứ. Tao đang trình chiếu mày.", "Look at the screen. I'm presenting you.")], [M(296,326,1.15,-.18, "wide"),L(550,325,"smile",240)], [P("phone",415,219,1.24,"wave")])
@@ -133,7 +133,7 @@ export const seasonTwo = [
   ]),
   e("tat-bat-tam", "Đèn ngủ ban ngày", "Daytime Nightlight", 1, [
     p("Nắng chiếu rực vào phòng, cái đèn vẫn sáng bên gối.", "Daylight fills the room, but the lamp is on by the pillow.", [m("Tắt đèn được rồi. Sáng bảnh mắt rồi.", "You can turn the lamp off. It's broad daylight.")], [M(212,327),L(519,329)], [P("sun",599,83,.91),P("lamp",385,241,1.1),P("pillow",620,297,.74)]),
-    p("Cục Lười thò đầu sau cái gối, dodging the bright lamp.", "Lazy peers out from behind a pillow, trying to dodge the glare.", [l("Tao ngủ thêm. Để đèn cho biết đường dậy.", "I'm going back to sleep. Leave the light on so I can find my way up.")], [L(487,324,"frown",238)], [P("lamp",325,233,1.16),P("pillow",492,278,1.2)], [444,246,1.10]),
+    p("Cục Lười thò đầu sau cái gối, né ánh đèn chiếu vào mắt.", "Lazy peers out from behind a pillow, trying to dodge the glare.", [l("Tao ngủ thêm. Để đèn cho biết đường dậy.", "I'm going back to sleep. Leave the light on so I can find my way up.")], [L(487,324,"frown",238)], [P("lamp",325,233,1.16),P("pillow",492,278,1.2)], [444,246,1.10]),
     p("Cục Lười nằm dưới cái chăn phủ kín cả đèn lẫn gối. Một đốm sáng ló dưới mép.", "Lazy has tucked the lamp under the blanket along with the pillow. A little light spills out.", [m("Tao thấy mày với cái đèn cùng đi ngủ rồi.", "Looks like you and the lamp went to bed together.")], [M(220,327,1,-.12, "doubt"),L(531,313,"calm",191,-.2)], [P("lamp",455,249,.76),P("blanket",493,267,1.51),P("pillow",608,299,.75)])
   ]),
   e("may-nghe-mot-ben", "Nghe chung", "Shared Earbuds", 5, [
@@ -204,7 +204,7 @@ export const seasonTwo = [
   e("vo-nau-giup", "Mùi thơm thôi", "Just the Smell", 2, [
     p("Mừng mở lò vi sóng, tay cầm tô.", "Mung opens the microwave with a bowl in hand.", [m("Tao hâm đồ ăn. Mày có ăn không?", "I'm heating up leftovers. Want some?")], [M(220,327),L(627,327)], [P("microwave",447,245,1.13,"open"),P("bowl",321,250,.76)]),
     p("Cục Lười áp mặt sát lò, chuẩn bị ngửi.", "Lazy presses close to the microwave, ready to sniff.", [l("Tao no. Tao đứng đây ngửi mùi thôi.", "I'm full. I'll just stand here and smell it.")], [L(362,327,"smile",240,.12)], [P("microwave",515,246,1.16,"done")], [475,245,1.11]),
-    p("Lò mở, cái tô rỗng. Cục Lười vuốt miệng, Mừng mang đúng hai cái muỗng ra muộn.", "The microwave is open and the bowl is empty. Lazy wipes their mouth as Mung returns too late.", [m("Mùi thơm đâu rồi?", "Where'd the smell go?"),l("Tao hít hơi sâu.", "I took a very deep breath.")], [M(243,328,1,-.13, "wide"),L(612,328,"smile")], [P("bowl",423,282,1.05,"empty"),P("microwave",454,225,.78,"open"),P("pen",307,255,.47,"",.8),P("pen",323,255,.47,"",.8)])
+    p("Lò mở, cái tô rỗng. Cục Lười vuốt miệng, Mừng cầm đôi đũa quay lại muộn.", "The microwave is open and the bowl is empty. Lazy wipes their mouth as Mung returns too late.", [m("Mùi thơm đâu rồi?", "Where'd the smell go?"),l("Tao hít hơi sâu.", "I took a very deep breath.")], [M(243,328,1,-.13, "wide"),L(612,328,"smile")], [P("bowl",423,282,1.05,"empty"),P("microwave",454,225,.78,"open"),P("pen",307,255,.47,"",.8),P("pen",323,255,.47,"",.8)])
   ]),
   e("danh-roi-but", "Bút dự phòng", "Backup Pens", 3, [
     p("Một cây bút nằm cạnh cuốn sách. Mừng đưa cho Cục Lười.", "Mung offers Lazy a pen next to an open book.", [m("Mượn thì nhớ trả.", "If you borrow it, bring it back.")], [M(217,327),L(623,327)], [P("pen",352,241,1.21),P("book",440,285,1,"open")]),
