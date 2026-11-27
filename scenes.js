@@ -1,7 +1,7 @@
-import { season } from "./season.js?v=100tap3";
-import { seasonTwo } from "./season-two.js?v=100tap3";
-import { drawSeasonPanel } from "./season-art.js?v=100tap3";
-import { english } from "./english.js?v=100tap3";
+import { season } from "./season.js?v=100tap4";
+import { seasonTwo } from "./season-two.js?v=100tap4";
+import { drawSeasonPanel } from "./season-art.js?v=100tap4";
+import { english } from "./english.js?v=100tap4";
 
 const cu = (text) => ({ who: "Cục Lười", text });
 const mung = (text) => ({ who: "Mừng", text });

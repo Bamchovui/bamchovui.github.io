@@ -23,6 +23,22 @@ export function daysUntil(release, today, index) {
   return Math.max(1, release.paceStart + Math.ceil((index + 1 - release.paceCount) / DAILY_COUNT) - today);
 }
 
+export function mergeRelease(left, right, today, total) {
+  const a = releaseState(left ?? right, today, total);
+  const b = releaseState(right ?? left, today, total);
+  // Keep the schedule that opens future episodes first, without resetting either
+  // device's calendar or taking back episodes that were already available.
+  const score = ({ paceStart, paceCount }) => DAILY_COUNT * paceStart - paceCount;
+  const pace = score(a) < score(b) || (score(a) === score(b) && a.paceStart <= b.paceStart) ? a : b;
+  return releaseState({
+    start: Math.min(a.start, b.start),
+    paceStart: pace.paceStart,
+    paceCount: pace.paceCount,
+    available: Math.max(a.available, b.available),
+    seen: [...a.seen, ...b.seen]
+  }, today, total);
+}
+
 export function firstUnread(release) {
   for (let index = 0; index < release.available; index += 1) {
     if (!release.seen.includes(index)) return index;

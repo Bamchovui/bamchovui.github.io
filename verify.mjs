@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { episodes } from "./scenes.js";
 import { supportsProp } from "./season-art.js";
 import { deviceLanguage, hasEnglish, speakerName, storyFor } from "./locale.js";
-import { FIRST_DAY_COUNT, daysUntil, firstUnread, localDay, releaseState } from "./release.js";
+import { FIRST_DAY_COUNT, daysUntil, firstUnread, localDay, mergeRelease, releaseState } from "./release.js";
 
 assert.equal(episodes.length, 100);
 assert.equal(new Set(episodes.map(({ slug }) => slug)).size, episodes.length);
@@ -47,5 +47,21 @@ assert.equal(migrated.available, 50);
 assert.deepEqual(migrated.seen, [0, 49]);
 assert.equal(releaseState(migrated, start + 1, 100).available, 52);
 assert.equal(releaseState({ start: start - 5, available: 5, seen: [4] }, start, 100).available, 8);
+
+const newDevice = { ...releaseState(null, start + 1, 100), seen: [0, 2] };
+const account = { ...releaseState(migrated, start + 1, 100), seen: [1, 49, 50] };
+const restored = mergeRelease(newDevice, account, start + 1, 100);
+assert.equal(restored.start, migrated.start);
+assert.equal(restored.paceStart, migrated.paceStart);
+assert.equal(restored.paceCount, 50);
+assert.equal(restored.available, 52);
+assert.deepEqual(restored.seen, [0, 1, 2, 49, 50]);
+assert.equal(firstUnread(restored), 3);
+assert.equal(releaseState(restored, start + 2, 100).available, 54);
+assert.deepEqual(mergeRelease(account, newDevice, start + 1, 100), restored);
+assert.deepEqual(mergeRelease(restored, account, start + 1, 100), restored);
+assert.equal(mergeRelease(null, null, start, 100).available, 3);
+const clockWasAhead = { ...account, available: 58, seen: [57] };
+assert.equal(mergeRelease(restored, clockWasAhead, start, 100).available, 58);
 
 console.log(`${episodes.length} truyện, ${episodes.length * 3} khung và lịch mở tập hợp lệ.`);

@@ -1,6 +1,6 @@
-import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=100tap3";
-import { daysUntil, firstUnread, localDay, releaseState } from "./release.js?v=100tap3";
-import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=100tap3";
+import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=100tap4";
+import { daysUntil, firstUnread, localDay, mergeRelease, releaseState } from "./release.js?v=100tap4";
+import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=100tap4";
 
 const get = (id) => document.getElementById(id);
 const player = get("player");
@@ -39,34 +39,45 @@ function translateControls() {
   get("top-episodes").setAttribute("aria-label", copy.episodes);
   get("back").setAttribute("aria-label", copy.back);
   comic.setAttribute("aria-label", copy.panels);
+  account?.render();
 }
 
+const supportsAccounts = !preview && location.hostname !== "appassets.androidplatform.net";
+const profileKey = stateKey + ":profile";
+let account;
+let profile = supportsAccounts ? readLocal(profileKey) : null;
 let release;
-function saveRelease() {
-  if (!preview) {
-    try { localStorage.setItem(stateKey, JSON.stringify(release)); } catch {}
-  }
+
+function readLocal(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+
+function writeLocal(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+
+const progressKey = uid => uid ? stateKey + ":account:" + uid : stateKey;
+const mergeProgress = (left, right) => mergeRelease(left, right, localDay(), episodes.length);
+
+function saveRelease(sync = true) {
+  if (preview) return;
+  const key = progressKey(profile);
+  const previous = readLocal(key);
+  if (JSON.stringify(previous) === JSON.stringify(release)) return;
+  writeLocal(key, release);
+  if (sync && profile) account?.queue();
 }
 
 function refreshRelease() {
-  let saved = release;
-  if (!preview) {
-    try {
-      const persisted = JSON.parse(localStorage.getItem(stateKey));
-      if (persisted) saved = {
-        ...persisted,
-        available: Math.max(persisted.available ?? 0, release?.available ?? 0),
-        seen: [...(Array.isArray(persisted.seen) ? persisted.seen : []), ...(release?.seen ?? [])]
-      };
-    } catch {}
-  }
-  release = releaseState(saved, localDay(), episodes.length);
+  release = preview ? releaseState(release, localDay(), episodes.length) :
+    mergeProgress(release, readLocal(progressKey(profile)));
   saveRelease();
   return preview ? episodes.length : release.available;
 }
 
 let available = refreshRelease();
 let selected = 0;
+let navigated = false;
 let request = 0;
 let thumbnails;
 let assets;
@@ -117,6 +128,7 @@ function createPanel(panel, index, panelIndex, sources, storyLanguage) {
 async function openEpisode(index, { focus = false, keepArchive = false } = {}) {
   available = refreshRelease();
   if (index < 0 || index >= available) return;
+  if (focus) navigated = true;
   const current = ++request;
   selected = index;
   assets = undefined;
@@ -265,7 +277,7 @@ async function shareEpisode() {
       showStatus(copy.creatingImage);
       const source = assets;
       const imageLanguage = language;
-      const { makeStrip } = await import("./export.js?v=100tap3");
+      const { makeStrip } = await import("./export.js?v=100tap4");
       const file = await makeStrip(index, source, imageLanguage);
       if (current !== request) return;
       shareFile = file;
@@ -326,7 +338,51 @@ function checkNewEpisode() {
   }
 }
 
+function showRestoredProgress(resume = false) {
+  available = release.available;
+  if (!archive.hidden) showArchive({ focus: false });
+  else if (selected >= available || (resume && !navigated)) {
+    const next = firstUnread(release);
+    if (selected !== next) openEpisode(next);
+    else updateNavigation();
+  } else updateNavigation();
+}
+
+function switchProfile(uid) {
+  const next = uid ?? null;
+  if (profile === next) return;
+  const guest = !profile && next ? mergeProgress(release, readLocal(stateKey)) : null;
+  profile = next;
+  writeLocal(profileKey, profile);
+  release = mergeProgress(guest, readLocal(progressKey(profile)));
+  saveRelease(false);
+  showRestoredProgress();
+}
+
 document.addEventListener("visibilitychange", checkNewEpisode);
 if (!preview) setInterval(checkNewEpisode, 60_000);
 openEpisode(preview ? 0 : firstUnread(release));
+if (supportsAccounts) {
+  import("./web-account.js?v=accounts1").then(({ startAccount }) => {
+    account = startAccount({
+      button: get("account-action"),
+      status: get("account-status"),
+      text: key => copy[key],
+      switchProfile,
+      current() {
+        refreshRelease();
+        return release;
+      },
+      merge: mergeProgress,
+      apply(saved, initial) {
+        const merged = mergeProgress(saved, mergeProgress(release, readLocal(progressKey(profile))));
+        const changed = JSON.stringify(release) !== JSON.stringify(merged);
+        release = merged;
+        saveRelease(false);
+        if (JSON.stringify(saved) !== JSON.stringify(merged)) account?.queue();
+        if (changed) showRestoredProgress(initial);
+      }
+    });
+  }).catch(() => {});
+}
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});

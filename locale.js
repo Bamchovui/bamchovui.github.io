@@ -24,7 +24,12 @@ const vi = {
   saveComplete: "Đã lưu ảnh vào Tải xuống.",
   saveFailed: "Chưa lưu được ảnh. Bạn thử lại nhé.",
   renderFailed: "Chưa mở được truyện. Thử tải lại ứng dụng.",
-  missingEnglish: ""
+  missingEnglish: "",
+  signIn: "Đăng nhập Google",
+  signOut: "Đăng xuất",
+  signInFailed: "Chưa xử lý được tài khoản. Thử lại nhé.",
+  offlineAccount: "Cần mạng để đăng nhập Google.",
+  syncLater: "Tiến độ đã lưu trên máy. Sẽ thử đồng bộ lại."
 };
 
 const en = {
@@ -53,7 +58,12 @@ const en = {
   saveComplete: "Image saved to Downloads.",
   saveFailed: "Couldn’t save the image. Please try again.",
   renderFailed: "Couldn’t open the comic. Try reloading the app.",
-  missingEnglish: "This episode is currently available in Vietnamese."
+  missingEnglish: "This episode is currently available in Vietnamese.",
+  signIn: "Sign in with Google",
+  signOut: "Sign out",
+  signInFailed: "Couldn’t update your account. Please try again.",
+  offlineAccount: "Connect to the internet to sign in with Google.",
+  syncLater: "Progress is saved on this device. Sync will retry."
 };
 
 export const languageKey = "bam-cho-vui:language";

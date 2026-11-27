@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /readingProgress/{uid} {
+      function ownsProgress() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function validProgress() {
+        let data = request.resource.data;
+        let fields = ['start', 'paceStart', 'paceCount', 'available', 'seen'];
+        return data.keys().hasOnly(fields) && data.keys().hasAll(fields)
+          && data.start is int && data.start >= 0 && data.start <= 100000
+          && data.paceStart is int && data.paceStart >= data.start && data.paceStart <= 100000
+          && data.paceCount is int && data.paceCount >= 0 && data.paceCount <= 300
+          && data.available is int && data.available >= 0 && data.available <= 300
+          && data.seen is list && data.seen.size() <= data.available;
+      }
+
+      allow get: if ownsProgress();
+      allow create, update: if ownsProgress() && validProgress();
+    }
+  }
+}

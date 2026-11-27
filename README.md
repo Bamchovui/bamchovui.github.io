@@ -27,6 +27,15 @@ Mỗi lượt triển khai xuất thêm `android-feed.json` cho bộ đọc Andr
 
 Cùng lượt triển khai, `unity-preview/latest.json` trỏ tới gói lời thoại và khung tranh tĩnh đã render cho tab Game của Unity. Trình xem trong Editor dùng gói đó để nhận cả thay đổi hình vẽ khi Play.
 
+## Đăng nhập Google trên web
+
+Đọc truyện không cần tài khoản. Tiến độ khách và tiến độ của từng tài khoản được lưu riêng trên máy. Khi đăng nhập, app gộp các tập đã đọc và giữ lịch mở tập đang tiến xa hơn. Mất mạng vẫn đọc được các truyện đã có trên máy và app sẽ thử đồng bộ khi có mạng lại.
+
+1. Trong Firebase Console, đăng ký **Web App** cho Bấm Cho Vui. Điền đối tượng cấu hình Web App vào `firebase-config.js`. Chỉ đưa cấu hình Firebase SDK của web vào tệp này.
+2. Bật **Authentication → Sign-in method → Google** và thêm `bamchovui.github.io` vào **Authentication → Settings → Authorized domains**. Thêm `localhost` khi cần thử đăng nhập trên máy.
+3. Khởi tạo **Cloud Firestore** và triển khai `firestore.rules` vào dự án Bấm Cho Vui bằng `firebase deploy --only firestore:rules --project PROJECT_ID`. Nếu Firestore dùng chung với app khác, gộp khối `readingProgress` vào các rules hiện tại trước khi triển khai.
+4. Triển khai lại GitHub Pages. Nút đăng nhập chỉ hiện khi có cấu hình Web App.
+
 ## Hình ảnh
 
 Hình nền và hai dáng Cục Lười trong `assets/` giữ nét sổ tay của bản thử đầu. `season.js` chứa kịch bản và bố cục 43 truyện mới. `season-art.js` vẽ các đạo cụ dùng trong các khung mới. Mỗi khung có bố cục và lời thoại riêng, giữ nguyên trên màn hình đến khi người đọc cuộn tiếp.

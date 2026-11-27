@@ -8,7 +8,7 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
     <link rel="manifest" href="app.webmanifest">
-    <link rel="stylesheet" href="style.css?v=100tap3">
+    <link rel="stylesheet" href="style.css?v=100tap4">
     <title>Bấm Cho Vui</title>
   </head>
   <body>
@@ -39,6 +39,10 @@
       </symbol>
     </svg>
     <main class="notebook">
+      <div class="account-bar" hidden>
+        <p id="account-status" role="status"></p>
+        <button id="account-action" class="button account-action" type="button"></button>
+      </div>
       <section id="player" aria-labelledby="title">
         <header class="masthead">
           <span class="brand"><svg class="icon smile" aria-hidden="true"><use href="#icon-smile"/></svg><span data-copy="brand">Bấm Cho Vui</span></span>
@@ -50,7 +54,7 @@
           </div>
         </header>
         <div class="intro">
-          <p class="edition" id="edition">TẬP 01 / 50</p>
+          <p class="edition" id="edition">TẬP 01 / 100</p>
           <h1 id="title" tabindex="-1">Báo thức xa giường</h1>
         </div>
         <ol id="comic" class="comic" aria-label="Ba khung truyện" aria-busy="true"></ol>
@@ -77,6 +81,6 @@
         <ol id="episode-list" class="episode-list"></ol>
       </section>
     </main>
-    <script type="module" src="app.js?v=100tap3"></script>
+    <script type="module" src="app.js?v=100tap4"></script>
   </body>
 </html>

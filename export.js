@@ -1,5 +1,5 @@
-import { HEIGHT, WIDTH, drawPanel, episodes } from "./scenes.js?v=100tap3";
-import { speakerName, storyFor, words } from "./locale.js?v=100tap3";
+import { HEIGHT, WIDTH, drawPanel, episodes } from "./scenes.js?v=100tap4";
+import { speakerName, storyFor, words } from "./locale.js?v=100tap4";
 
 function wrap(ctx, text, width) {
   const rows = [];
