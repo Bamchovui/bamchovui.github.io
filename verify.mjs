@@ -3,8 +3,8 @@ import { episodes } from "./scenes.js";
 import { supportsProp } from "./season-art.js";
 import { FIRST_DAY_COUNT, firstUnread, localDay, releaseState } from "./release.js";
 
-assert.equal(episodes.length, 50);
-assert.equal(new Set(episodes.map(({ slug }) => slug)).size, 50);
+assert.ok(episodes.length >= 50);
+assert.equal(new Set(episodes.map(({ slug }) => slug)).size, episodes.length);
 
 for (const episode of episodes) {
   assert.ok(episode.title && episode.room >= 1 && episode.room <= 7, episode.slug);
@@ -29,4 +29,4 @@ assert.equal(releaseState(first, start + 47, 50).available, 50);
 assert.equal(releaseState(first, start + 98, 50).available, 50);
 assert.equal(releaseState({ ...first, available: 7 }, start - 1, 50).available, 7);
 
-console.log("50 truyện, 150 khung và lịch mở tập hợp lệ.");
+console.log(`${episodes.length} truyện, ${episodes.length * 3} khung và lịch mở tập hợp lệ.`);

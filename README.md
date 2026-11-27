@@ -21,6 +21,8 @@ Sau lần tải đầu, service worker lưu toàn bộ truyện để đọc off
 
 Workflow `Publish Bấm Cho Vui` kiểm tra dữ liệu truyện và đóng gói bản web khi đẩy lên nhánh `main` hoặc chạy thủ công. Trong **Settings → Pages** của repo, đặt nguồn triển khai là **GitHub Actions**. Các tệp của web dùng đường dẫn tương đối để chạy được ở thư mục `/bam-cho-vui/`.
 
+Mỗi lượt triển khai xuất thêm `android-feed.json` cho bộ đọc Android. Giữ nguyên mã `slug` của tập đã phát hành và thêm tập mới vào cuối để giữ nguyên lịch và tiến độ trên thiết bị. Bản Android hiện dùng được các nền, nhân vật và đạo cụ đã đóng gói trong APK.
+
 ## Hình ảnh
 
 Hình nền và hai dáng Cục Lười trong `assets/` giữ nét sổ tay của bản thử đầu. `season.js` chứa kịch bản và bố cục 43 truyện mới. `season-art.js` vẽ các đạo cụ dùng trong các khung mới. Mỗi khung có bố cục và lời thoại riêng, giữ nguyên trên màn hình đến khi người đọc cuộn tiếp.

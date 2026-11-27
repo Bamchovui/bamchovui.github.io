@@ -31,6 +31,7 @@ jobs:
           mkdir -p dist
           cp index.html style.css app.webmanifest app.js scenes.js season.js season-art.js release.js export.js sw.js dist/
           cp -R assets dist/
+          node build-android-feed.mjs dist/android-feed.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
