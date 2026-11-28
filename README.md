@@ -36,6 +36,12 @@ Cùng lượt triển khai, `unity-preview/latest.json` trỏ tới gói lời t
 3. Khởi tạo **Cloud Firestore** và triển khai `firestore.rules` vào dự án Bấm Cho Vui bằng `firebase deploy --only firestore:rules --project PROJECT_ID`. Nếu Firestore dùng chung với app khác, gộp khối `readingProgress` vào các rules hiện tại trước khi triển khai.
 4. Triển khai lại GitHub Pages. Nút đăng nhập chỉ hiện khi có cấu hình Web App.
 
+## Theo dõi người đọc quay lại
+
+Trên `bamchovui.github.io`, ngày 1 là ngày trình duyệt lần đầu xem tới khung cuối của một tập kể từ khi bật đo. Ngày 2 và ngày 7 tính theo lịch địa phương. Một lần quay lại được ghi khi người đọc xem tới khung cuối của một tập chưa xem trên trình duyệt đó, từ tập 4 trở đi. Mỗi trình duyệt ghi tối đa một lần cho mỗi mốc. Dữ liệu chờ trên máy nếu đọc offline. App không gửi mã tài khoản Firebase hoặc tiêu đề tập sang Analytics.
+
+Trong Google Analytics, mở **Reports → Engagement → Events** và xem cột **Total users** của `reader_return_day_2` và `reader_return_day_7`. `reader_first_read` là mốc bắt đầu, dùng khi cần xem quy mô nhóm người đọc. Các lượt đọc trước khi triển khai và lượt trong chế độ `?thu=1` không được ghi.
+
 ## Hình ảnh
 
 Hình nền và hai dáng Cục Lười trong `assets/` giữ nét sổ tay của bản thử đầu. `season.js` chứa kịch bản và bố cục 43 truyện mới. `season-art.js` vẽ các đạo cụ dùng trong các khung mới. Mỗi khung có bố cục và lời thoại riêng, giữ nguyên trên màn hình đến khi người đọc cuộn tiếp.

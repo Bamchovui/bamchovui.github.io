@@ -11,6 +11,9 @@ const share = get("share");
 const shareLabel = get("share-label");
 const download = get("strip-download");
 const preview = new URLSearchParams(location.search).get("thu") === "1";
+const retention = !preview && location.hostname === "bamchovui.github.io" && "IntersectionObserver" in window
+  ? import("./reader-retention.js?v=retention1").then(({ createReaderRetention }) => createReaderRetention()).catch(() => null)
+  : null;
 const stateKey = "bam-cho-vui:50-tap";
 const nextButton = get("next-episode");
 const nextLabel = get("next-label");
@@ -160,6 +163,10 @@ async function openEpisode(index, { focus = false, keepArchive = false } = {}) {
     assets = next;
     comic.replaceChildren(...episode.panels.map((panel, panelIndex) =>
       createPanel(panel, index, panelIndex, assets, episode.language)));
+    const lastPanel = comic.lastElementChild?.querySelector("canvas");
+    if (retention && lastPanel) void retention.then(tracker => {
+      if (current === request) tracker?.watch(lastPanel, episode.slug, index);
+    });
     if (episode.language !== language) showStatus(copy.missingEnglish);
     share.disabled = false;
     nextButton.disabled = false;

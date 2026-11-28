@@ -3,6 +3,7 @@ import { episodes } from "./scenes.js";
 import { supportsProp } from "./season-art.js";
 import { deviceLanguage, hasEnglish, speakerName, storyFor } from "./locale.js";
 import { FIRST_DAY_COUNT, daysUntil, firstUnread, localDay, mergeRelease, releaseState } from "./release.js";
+import { recordRead } from "./reader-retention.js";
 
 assert.equal(episodes.length, 100);
 assert.equal(new Set(episodes.map(({ slug }) => slug)).size, episodes.length);
@@ -63,5 +64,18 @@ assert.deepEqual(mergeRelease(restored, account, start + 1, 100), restored);
 assert.equal(mergeRelease(null, null, start, 100).available, 3);
 const clockWasAhead = { ...account, available: 58, seen: [57] };
 assert.equal(mergeRelease(restored, clockWasAhead, start, 100).available, 58);
+
+let retention = recordRead(null, start, "first", 0);
+assert.deepEqual(retention.pending, ["reader_first_read"]);
+assert.equal(recordRead(retention, start + 1, "first", 0), retention);
+retention = recordRead(retention, start + 1, "initial-episode", 2);
+assert.deepEqual(retention.milestones, []);
+retention = recordRead(retention, start + 1, "unlocked-day-two", 3);
+retention = recordRead(retention, start + 1, "another-day-two", 4);
+retention = recordRead(retention, start + 5, "before-day-seven", 5);
+assert.deepEqual(retention.milestones, ["reader_return_day_2"]);
+assert.equal(recordRead(retention, start + 6, "before-day-seven", 5), retention);
+retention = recordRead(retention, start + 6, "unlocked-day-seven", 6);
+assert.deepEqual(retention.pending, ["reader_first_read", "reader_return_day_2", "reader_return_day_7"]);
 
 console.log(`${episodes.length} truyện, ${episodes.length * 3} khung và lịch mở tập hợp lệ.`);
