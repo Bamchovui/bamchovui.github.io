@@ -30,7 +30,7 @@ jobs:
           node verify.mjs
           mkdir -p dist
           cp index.html style.css app.webmanifest app.js scenes.js season.js season-two.js season-art.js release.js export.js english.js locale.js sw.js dist/
-          cp web-account.js firebase-config.js reader-retention.js dist/
+          cp web-account.js firebase-config.js reader-retention.js install-reader.js dist/
           cp -R assets dist/
           node build-android-feed.mjs dist/android-feed.json
       - name: Render Unity Game preview

@@ -1,6 +1,6 @@
 import { HEIGHT, WIDTH, drawPanel, episodes, loadScene } from "./scenes.js?v=100tap4";
 import { daysUntil, firstUnread, localDay, mergeRelease, releaseState } from "./release.js?v=100tap4";
-import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=100tap6";
+import { deviceLanguage, languageKey, normalizeLanguage, speakerName, storyFor, words } from "./locale.js?v=install1";
 
 const get = (id) => document.getElementById(id);
 const player = get("player");
@@ -11,6 +11,9 @@ const share = get("share");
 const shareLabel = get("share-label");
 const download = get("strip-download");
 const preview = new URLSearchParams(location.search).get("thu") === "1";
+if (!preview && location.hostname !== "appassets.androidplatform.net") {
+  import("./install-reader.js?v=install1").then(({ startInstallPrompt }) => startInstallPrompt()).catch(() => {});
+}
 const retention = !preview && location.hostname === "bamchovui.github.io" && "IntersectionObserver" in window
   ? import("./reader-retention.js?v=retention1").then(({ createReaderRetention }) => createReaderRetention()).catch(() => null)
   : null;
@@ -41,6 +44,7 @@ function translateControls() {
   }
   get("top-episodes").setAttribute("aria-label", copy.episodes);
   get("back").setAttribute("aria-label", copy.back);
+  get("install-close").setAttribute("aria-label", copy.installDismiss);
   comic.setAttribute("aria-label", copy.panels);
   account?.render();
 }

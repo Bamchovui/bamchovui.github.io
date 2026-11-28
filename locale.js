@@ -32,7 +32,17 @@ const vi = {
   signOut: "Đăng xuất",
   signInFailed: "Chưa xử lý được tài khoản. Thử lại nhé.",
   offlineAccount: "Cần mạng để đăng nhập Google.",
-  syncLater: "Tiến độ đã lưu trên máy. Sẽ thử đồng bộ lại."
+  syncLater: "Tiến độ đã lưu trên máy. Sẽ thử đồng bộ lại.",
+  installTitle: "Thêm vào màn hình chính",
+  installDescription: "Mở truyện nhanh từ biểu tượng Bấm Cho Vui.",
+  installAction: "Thêm ngay",
+  installHelp: "Cách thêm",
+  installDismiss: "Tắt gợi ý thêm vào màn hình chính",
+  installSafari: "Mở trang này trong Safari rồi chạm Chia sẻ. Nút này có thể nằm trong menu của trang.",
+  installHome: "Kéo xuống và chọn Thêm vào MH chính.",
+  installWebApp: "Bật Mở dưới dạng ứng dụng web nếu có, rồi chạm Thêm.",
+  installChrome: "Mở trang này trong Chrome trên Android.",
+  installChromeMenu: "Chạm ⋮ rồi chọn Thêm vào màn hình chính hoặc Cài đặt ứng dụng."
 };
 
 const en = {
@@ -69,7 +79,17 @@ const en = {
   signOut: "Sign out",
   signInFailed: "Couldn’t update your account. Please try again.",
   offlineAccount: "Connect to the internet to sign in with Google.",
-  syncLater: "Progress is saved on this device. Sync will retry."
+  syncLater: "Progress is saved on this device. Sync will retry.",
+  installTitle: "Add to Home Screen",
+  installDescription: "Open comics right from the Tap for Fun icon.",
+  installAction: "Install",
+  installHelp: "Show me how",
+  installDismiss: "Dismiss the Home Screen suggestion",
+  installSafari: "Open this page in Safari and tap Share. Share may be in the page menu.",
+  installHome: "Scroll down and choose Add to Home Screen.",
+  installWebApp: "Turn on Open as Web App if shown, then tap Add.",
+  installChrome: "Open this page in Chrome on Android.",
+  installChromeMenu: "Tap ⋮, then choose Add to Home screen or Install app."
 };
 
 export const languageKey = "bam-cho-vui:language";

@@ -1,9 +1,9 @@
-const cacheName = "bam-cho-vui-retention1";
+const cacheName = "bam-cho-vui-install1";
 const assets = [
-  "./", "./index.html", "./style.css?v=100tap6", "./app.js?v=retention1", "./scenes.js?v=100tap4", "./export.js?v=100tap4",
+  "./", "./index.html", "./style.css?v=install1", "./app.js?v=install1", "./scenes.js?v=100tap4", "./export.js?v=100tap4",
   "./season.js?v=100tap4", "./season-art.js?v=100tap4", "./release.js?v=100tap4",
   "./season-two.js?v=100tap4",
-  "./english.js?v=100tap4", "./locale.js?v=100tap6",
+  "./english.js?v=100tap4", "./locale.js?v=install1", "./locale.js?v=100tap6", "./install-reader.js?v=install1",
   "./web-account.js?v=accounts3", "./firebase-config.js?v=accounts2", "./reader-retention.js?v=retention1",
   "./app.webmanifest", "./assets/icon.svg", "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/actor-1.png", "./assets/actor-2.png",

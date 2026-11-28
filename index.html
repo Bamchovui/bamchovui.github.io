@@ -18,7 +18,7 @@
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
     <link rel="manifest" href="app.webmanifest">
-    <link rel="stylesheet" href="style.css?v=100tap6">
+    <link rel="stylesheet" href="style.css?v=install1">
     <title>Bấm Cho Vui</title>
   </head>
   <body>
@@ -78,6 +78,26 @@
         </div>
         <p id="status" role="status" hidden></p>
         <a id="strip-download" class="comic-download" data-copy="download" hidden>Tải ảnh truyện</a>
+        <aside id="install-card" class="install-card" aria-labelledby="install-title" hidden>
+          <img src="assets/icon-192.png" width="44" height="44" alt="">
+          <div>
+            <h2 id="install-title" data-copy="installTitle"></h2>
+            <p data-copy="installDescription"></p>
+            <button id="install-action" class="button" type="button" data-copy="installAction" hidden></button>
+            <button id="install-help" class="button" type="button" data-copy="installHelp" aria-expanded="false" hidden></button>
+            <ol id="install-ios" hidden>
+              <li data-copy="installSafari"></li>
+              <li data-copy="installHome"></li>
+              <li data-copy="installWebApp"></li>
+            </ol>
+            <ol id="install-android" hidden>
+              <li data-copy="installChrome"></li>
+              <li data-copy="installChromeMenu"></li>
+            </ol>
+          </div>
+          <button id="install-close" class="account-prompt-close" type="button"><span aria-hidden="true">×</span></button>
+        </aside>
+        <button id="install-reopen" class="install-reopen" type="button" aria-controls="install-card" data-copy="installTitle" hidden></button>
       </section>
       <section id="archive" aria-labelledby="archive-title" hidden>
         <header class="masthead archive-head">
@@ -97,6 +117,6 @@
       <p id="account-prompt-description"></p>
       <button id="account-prompt-action" class="button account-action" type="button"></button>
     </aside>
-    <script type="module" src="app.js?v=retention1"></script>
+    <script type="module" src="app.js?v=install1"></script>
   </body>
 </html>
